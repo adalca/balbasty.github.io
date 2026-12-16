@@ -1,14 +1,18 @@
 # Repositories shown on the open-source page, grouped in sections.
 #
-# A section can list repositories explicitly (`repos`, any owner), and/or
-# include every public repository of a GitHub user or organization
-# (`account`), most starred first. Forks, archived repositories and names
-# starting with "." are skipped; use `exclude` (and optionally `min_stars`)
-# to hide others.
+# A section can:
+#   * list repositories explicitly:       repos: [owner/name, ...]
+#   * show every public repository of a GitHub user or organization:
+#                                         account: neuroscales
+#     (most starred first; forks, archived repositories and names starting
+#     with "." are skipped; hide others with `exclude`, or set `min_stars`)
+#   * show only some repositories of an account, in the given order:
+#                                         account: neuroscales
+#                                         repos: [nifti-zarr, ngtools, ...]
 #
 # Description, language, stars and forks are fetched from the GitHub API at
-# build time (cached in .sitegen-cache/github.json for a day). Any of them can be
-# overridden in a `repos` entry, e.g. {name: owner/repo, description: ...}.
+# build time (cached in .sitegen-cache/github.json for a day). Any of them can
+# be overridden in a `repos` entry, e.g. {name: owner/repo, description: ...}.
 # Set GITHUB_TOKEN to avoid the API rate limit when building locally.
 
 - title: Libraries
