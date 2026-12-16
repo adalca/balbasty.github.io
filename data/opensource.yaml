@@ -37,10 +37,25 @@
 - title: NeuroScales
   description: Formats, viewers and tools for large, multi-scale neuroimaging data.
   account: neuroscales
+  repos:
+    - nifti-zarr
+    - nifti-zarr-py
+    - NIfTIZarr.jl
+    - ngtools
+    - abczarr
+    - brainhops
+    - openneurofs
+    - dandifs
+    - optix
+    - nextbrain-utils
 
 - title: Brainspresso
   description: Download, BIDSify and preprocess public neuroimaging datasets.
   account: brainspresso
+  repos:
+    - brainspresso
+    - brainfilter
+    - protocol2bids
 
 - title: Bag of Seeds
   description: Reusable Python and PyTorch utilities.
@@ -49,3 +64,5 @@
     - actions
     - bagof-things
     - fiery-things
+    - griffe-bagof-magic
+    - bagof-core-magic
