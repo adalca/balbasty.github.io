@@ -1,0 +1,103 @@
+# News items, newest first. `text` is Markdown.
+# The home page shows the most recent ones (see docs/index.md).
+
+- date: 2026-05-12
+  text: |
+    Chiara is presenting her work
+    ["Automatic and robust 3D vessel segmentation in time-of-flight magnetic resonance images"](https://echo.ismrm.org/abstracts/view/d3f2c093-30b6-4e76-93be-ca96cd68f663),
+    for which she received a _Summa Cum Laude_ award 🥇,
+    in the [Cutting-Edge Techniques for Intracranial Artery Visualization](https://echo.ismrm.org/program/ISMRM2026/program-at-a-glance?day=2026-05-13) oral session at
+    [ISMRM 2026](https://www.ismrm.org/26m/) on Wednesday, 13 May.
+
+- date: 2026-04-06
+  text: |
+    Chiara's work on training vessel segmentation models for diverse image modalities and spatial scales is now available in preprint:
+    ["VesSynth: Tubes Are All You Need for Robust Cross-Scale Cross-Modal 3D Vessel Segmentation"](https://www.biorxiv.org/content/10.64898/2026.04.01.715909v1).
+
+    I was also involved in three studies on HiP-CT imaging as part of the [LINC consortium](https://connects.mgh.harvard.edu):
+
+    - Matt's ["The Extremely Brilliant Brain: An Isotropic Microscale Human Brain Dataset"](https://www.biorxiv.org/content/early/2026/02/02/2026.01.27.702076.full)
+    - Matt's ["Hierarchical X-ray microscopy and mesoscopic diffusion MRI in the same brain reveal the human connectome across scales"](https://www.biorxiv.org/content/10.64898/2026.04.02.716198v1)
+    - Eric's ["Bridging the microstructural gap in human connectomics using hierarchical phase-contrast tomography as a reference for diffusion MRI in the human brain"](https://www.biorxiv.org/content/10.64898/2026.04.02.715729v1)
+
+- date: 2026-03-30
+  text: |
+    JD's and Gareth's use of our ["brain shape model"](https://www.sciencedirect.com/science/article/pii/S1361841518305462)
+    to test the validity of different MEG source reconstruction algorithms was published in Imaging Neuroscience:
+    ["Distorting anatomy to test MEG models and metrics"](https://doi.org/10.1162/IMAG.a.1189).
+
+- date: 2025-11-05
+  text: |
+    I had the honor to contribute to Eugenio's masterpiece
+    ["A probabilistic histological atlas of the human brain for MRI segmentation"](https://www.nature.com/articles/s41586-025-09708-2),
+    which introduces the NextBrain atlas and was published in Nature.
+
+    Note that it now comes with a faster segmentation algorithm, led by Oula and available in preprint:
+    ["Fast segmentation with the NextBrain histological atlas"](https://www.biorxiv.org/content/10.1101/2025.09.22.673638v1)
+
+- date: 2025-07-16
+  text: |
+    Xiaoling's paper ["Learn2Synth: Learning Optimal Data Synthesis using Hypergradients for Brain Image Segmentation"](http://arxiv.org/abs/2411.16719)
+    was accepted at [ICCV 2025](https://iccv.thecvf.com) (Oct 19 – 23th, 2025)!
+
+- date: 2025-07-15
+  text: |
+    Yu is presenting his paper ["Schwarz–Schur Involution: Lightspeed Differentiable Sparse Linear Solvers"](https://icml.cc/virtual/2025/poster/45286)
+    at [ICML 2025](https://icml.cc/) in Vancouver on Tuesday, 15 July.
+
+- date: 2025-05-13
+  text: |
+    Chiara is presenting her work
+    ["A method for automatic 3D vasculature segmentation in ex vivo MRI using synthetic data"](https://submissions.mirasmart.com/ISMRM2025/ViewSubmissionTeaser.aspx),
+    for which she received a _Magna Cum Laude_ award,
+    in the [Data Post-Processing](https://submissions.mirasmart.com/ISMRM2025/Itinerary/ConferenceMatrixEventDetail.aspx?ses=O-19) oral session at
+    [ISMRM 2025](https://www.ismrm.org/25m/) on Wednesday, 14 May.
+
+- date: 2025-04-03
+  text: |
+    I will be presenting
+    ["A scalable computational framework for large-scale imaging of neural circuits"](https://ww6.aievolution.com/hbm2501/Abstracts/viewAbs?abs=2855)
+    in the [software demonstration](https://ww6.aievolution.com/hbm2501/Events/viewEv?ev=1925) session at
+    [OHBM 2025](https://www.humanbrainmapping.org/i4a/pages/index.cfm?pageid=4229).
+
+    I will also be presenting a poster on
+    ["SPM-python: Python Bindings for SPM25"](https://ww6.aievolution.com/hbm2501/Abstracts/viewAbs?abs=3662), a project led by Johan Medrano,
+    and will participate in the ["30 years of SPM"](https://ww6.aievolution.com/hbm2501/Events/viewEv?ev=2568) roundtable.
+
+- date: 2025-01-21
+  text: |
+    A new major version of the [Statistical Parametric Mapping](https://github.com/spm/spm), SPM25, was released.
+    This is the first major version of SPM since SPM12 (which, counter-intuitively, was released in 2014).
+    It comes with a [preprint](https://arxiv.org/abs/2501.12081) and includes, among other novelties,
+    the [Multi-Brain (MB)](https://arxiv.org/abs/2006.02338) and [Factorisation-Based Image Labelling (FIL)](https://arxiv.org/abs/2111.10326) toolboxes.
+
+- date: 2024-11-29
+  text: |
+    In a new preprint, Xiaoling shows how to learn a synthesis strategy that is optimal for a given task:
+    ["Learn2Synth: Learning Optimal Data Synthesis Using Hypergradients"](http://arxiv.org/abs/2411.16719).
+
+- date: 2024-07-03
+  text: |
+    Check out Etienne's new preprint
+    ["Neurovascular Segmentation in sOCT with Deep Learning and Synthetic Training Data"](https://arxiv.org/abs/2407.01419)!
+    He is presenting a condensed version of this work at [MIDL 2024](https://2024.midl.io) today.
+
+- date: 2024-04-27
+  text: |
+    Etienne's short paper on ["label-free and data-free vasculature segmentation"](https://arxiv.org/abs/2405.13757)
+    was accepted at [MIDL 2024](https://2024.midl.io)!
+
+- date: 2024-03-01
+  text: |
+    I am starting a new adventure at University College London as a
+    [Newton International Fellow](https://royalsociety.org/news/2023/10/early-career-researchers-funding-2023/),
+    where I will work on _High-resolution spatiotemporal models of the brain across the lifespan for diagnosis and decision-making_.
+
+- date: 2024-02-26
+  text: |
+    Sean's paper on ["Fully Convolutional Slice-to-Volume Reconstruction for Single-Stack MRI"](http://arxiv.org/abs/2312.03102)
+    was accepted at [CVPR 2024](https://cvpr.thecvf.com/Conferences/2024)!
+
+- date: 2024-01-16
+  text: |
+    We have a website!

@@ -1,0 +1,73 @@
+# Curriculum vitae, rendered on the CV page.
+#
+# Each section has a title, an optional icon (any icon bundled with Zensical,
+# e.g. lucide/briefcase) and a list of entries. An entry has a `title`, and
+# optionally `place`, `url`, `location`, `period` and `details` (a list of
+# Markdown strings).
+
+- title: Experience
+  icon: lucide/briefcase
+  entries:
+    - title: Newton International Fellow
+      place: University College London
+      url: https://www.ucl.ac.uk/pals/research/experimental-psychology
+      location: London, UK
+      period: 2024 – now
+      details:
+        - "Project: _High-resolution spatiotemporal models of the brain across the lifespan for diagnosis and decision-making_"
+    - title: Instructor in Radiology
+      place: Harvard Medical School
+      location: Boston, MA, US
+      period: 2023 – 2024
+    - title: Investigator
+      place: Massachusetts General Hospital
+      location: Boston, MA, US
+      period: 2023 – 2024
+    - title: Postdoctoral Researcher
+      place: Massachusetts General Hospital
+      location: Boston, MA, US
+      period: 2020 – 2023
+      details:
+        - "Advisor: [Bruce Fischl](https://www.martinos.org/faculty/fischl-bruce/)"
+    - title: Postdoctoral Researcher
+      place: University College London
+      location: London, UK
+      period: 2017 – 2020
+      details:
+        - "Advisors: [John Ashburner](https://profiles.ucl.ac.uk/10283-john-ashburner), [Martina F. Callaghan](https://profiles.ucl.ac.uk/36016-martina-callaghan)"
+    - title: PhD Student
+      place: French Alternative Energies and Atomic Energy Commission (CEA)
+      location: Fontenay-aux-Roses, France
+      period: 2013 – 2016
+      details:
+        - "Advisors: Thierry Delzescaux, Jean-François Mangin"
+
+- title: Education
+  icon: lucide/graduation-cap
+  entries:
+    - title: PhD in Medical Physics
+      place: Paris-Saclay University
+      location: Paris, France
+      period: "2016"
+      details:
+        - "Thesis: _Morphometry Analysis Tools for the Macaque Brain — Development and Validation_"
+        - "Advisors: Thierry Delzescaux, Jean-François Mangin"
+    - title: Engineering degree (D. Eng.)
+      place: ENSIMAG, INP Grenoble
+      location: Grenoble, France
+      period: "2013"
+      details:
+        - "Major: Computer Science, Applied Mathematics"
+        - "Specialization: Mathematical Modelling, Vision, Graphics and Simulation"
+        - "Option: Bioinformatics"
+
+- title: Honors and Awards
+  icon: lucide/award
+  entries:
+    - title: Royal Society Newton International Fellowship
+      period: "2023"
+    - title: MICCAI-MedIA Best Paper Award
+      url: http://www.miccai.org/about-miccai/awards/medical-image-analysis-best-paper-award/
+      period: "2021"
+    - title: MIUA Best Paper Award
+      period: "2018"

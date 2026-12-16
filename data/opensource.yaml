@@ -1,0 +1,32 @@
+# Repositories shown on the open-source page, grouped in sections.
+#
+# Description, language, stars and forks are fetched from the GitHub API at
+# build time (cached in .cache/github.json for a day). Any of them can be
+# overridden here, e.g. `description: ...`. Set GITHUB_TOKEN to avoid the
+# API rate limit when building locally.
+
+- title: Libraries
+  description: General-purpose building blocks for medical image computing in PyTorch.
+  repos:
+    - balbasty/nitorch
+    - balbasty/cornucopia
+    - balbasty/jitfields
+    - balbasty/torch-interpol
+    - balbasty/torch-distmap
+    - balbasty/torch-diffeo
+    - balbasty/torch-relay
+
+- title: Research code
+  description: Implementations accompanying papers and projects.
+  repos:
+    - balbasty/torch-b0-synth
+    - balbasty/variational_staple
+    - balbasty/optimal_affine
+    - balbasty/multi-bias
+    - balbasty/super-resolution
+    - balbasty/gPCA
+
+- title: Data & consortia
+  repos:
+    - neuroscales/biccn-broca-I46
+    - neuroscales/mbf-io
