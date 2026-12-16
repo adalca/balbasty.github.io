@@ -63,7 +63,7 @@
   align-items: flex-start;
 }
 .profile-card {
-  flex: 0 0 13rem;
+  flex: 0 0 14rem;
   text-align: center;
   position: sticky;
   top: 6rem;
@@ -93,9 +93,10 @@
   line-height: 1.4;
 }
 .md-typeset .profile-contact {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   line-height: 1.8;
   color: var(--md-default-fg-color--light);
+  white-space: nowrap; /* keep each contact line (e.g. the address) on one line */
 }
 .md-typeset .profile-social a {
   color: var(--md-default-fg-color--light);
