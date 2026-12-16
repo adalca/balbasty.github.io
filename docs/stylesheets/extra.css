@@ -573,3 +573,14 @@
 .md-typeset a.pub-highlight:hover {
   text-decoration: underline;
 }
+.md-typeset .os-account {
+  font-size: 0.7rem;
+  margin-top: -0.4em;
+}
+.md-typeset .os-account .twemoji {
+  margin-right: 0.25rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .os-account a {
+  text-decoration: none;
+}

@@ -1,20 +1,28 @@
 # Repositories shown on the open-source page, grouped in sections.
 #
+# A section can list repositories explicitly (`repos`, any owner), and/or
+# include every public repository of a GitHub user or organization
+# (`account`), most starred first. Forks, archived repositories and names
+# starting with "." are skipped; use `exclude` (and optionally `min_stars`)
+# to hide others.
+#
 # Description, language, stars and forks are fetched from the GitHub API at
-# build time (cached in .cache/github.json for a day). Any of them can be
-# overridden here, e.g. `description: ...`. Set GITHUB_TOKEN to avoid the
-# API rate limit when building locally.
+# build time (cached in .sitegen-cache/github.json for a day). Any of them can be
+# overridden in a `repos` entry, e.g. {name: owner/repo, description: ...}.
+# Set GITHUB_TOKEN to avoid the API rate limit when building locally.
 
 - title: Libraries
   description: General-purpose building blocks for medical image computing in PyTorch.
   repos:
     - balbasty/nitorch
-    - balbasty/cornucopia
-    - balbasty/jitfields
     - balbasty/torch-interpol
+    - balbasty/cornucopia
     - balbasty/torch-distmap
+    - balbasty/jitfields
+    - balbasty/torch-bounds
     - balbasty/torch-diffeo
     - balbasty/torch-relay
+    - balbasty/synthspline
 
 - title: Research code
   description: Implementations accompanying papers and projects.
@@ -26,7 +34,18 @@
     - balbasty/super-resolution
     - balbasty/gPCA
 
-- title: Data & consortia
-  repos:
-    - neuroscales/biccn-broca-I46
-    - neuroscales/mbf-io
+- title: NeuroScales
+  description: Formats, viewers and tools for large, multi-scale neuroimaging data.
+  account: neuroscales
+
+- title: Brainspresso
+  description: Download, BIDSify and preprocess public neuroimaging datasets.
+  account: brainspresso
+
+- title: Bag of Seeds
+  description: Reusable Python and PyTorch utilities.
+  account: bagofseeds
+  exclude:
+    - actions
+    - bagof-things
+    - fiery-things

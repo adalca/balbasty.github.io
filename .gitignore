@@ -1,6 +1,7 @@
 # build output and caches
 site/
 .cache/
+.sitegen-cache/
 __pycache__/
 *.pyc
 .venv/

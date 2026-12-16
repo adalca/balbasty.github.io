@@ -42,7 +42,9 @@ jobs:
       - name: Build
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: zensical build --clean
+        run: |
+          zensical build --clean
+          python -m sitegen cachebust site
 
       - name: Upload site
         if: github.event_name != 'pull_request'

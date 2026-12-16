@@ -34,7 +34,7 @@ zensical build        # static site in site/
 ```
 
 Set `GITHUB_TOKEN` to avoid the GitHub API rate limit when the open-source
-page fetches stars and forks (results are cached in `.cache/` for a day).
+page fetches stars and forks (results are cached in `.sitegen-cache/` for a day).
 
 The site is built and deployed by `.github/workflows/deploy.yml` (GitHub
 Pages "GitHub Actions" source) on every push to `master`, and once a week to
