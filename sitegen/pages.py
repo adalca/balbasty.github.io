@@ -109,7 +109,7 @@ def cv(sections: list[dict[str, Any]]) -> str:
 # Open source
 # ---------------------------------------------------------------------------
 
-CACHE = ROOT / ".cache" / "github.json"
+CACHE = ROOT / ".sitegen-cache" / "github.json"
 CACHE_TTL = 24 * 3600
 
 LANG_COLORS = {
@@ -128,60 +128,131 @@ LANG_COLORS = {
 }
 
 
-def _fetch_repo(name: str) -> dict[str, Any] | None:
+_REPO_FIELDS = ("full_name", "html_url", "description", "language",
+                "stargazers_count", "forks_count", "archived", "fork")
+
+
+def _api(path: str) -> Any | None:
     req = urllib.request.Request(
-        f"https://api.github.com/repos/{name}",
+        f"https://api.github.com/{path}",
         headers={"Accept": "application/vnd.github+json", "User-Agent": "website-build"},
     )
     token = os.environ.get("GITHUB_TOKEN")
     if token:
         req.add_header("Authorization", f"Bearer {token}")
     try:
-        with urllib.request.urlopen(req, timeout=5) as r:
-            data = json.load(r)
+        with urllib.request.urlopen(req, timeout=10) as r:
+            return json.load(r)
     except Exception:  # offline, rate-limited, ... -> fall back to cache
         return None
-    return {
-        k: data.get(k)
-        for k in ("full_name", "html_url", "description", "language",
-                  "stargazers_count", "forks_count", "archived")
-    }
 
 
-def github_repos(names: list[str]) -> dict[str, dict[str, Any]]:
-    """Metadata of GitHub repositories, cached on disk."""
-    cache: dict[str, Any] = {}
-    if CACHE.exists():
-        try:
-            cache = json.loads(CACHE.read_text())
-        except ValueError:
-            cache = {}
-    now = time.time()
-    changed = False
-    out = {}
-    for name in names:
-        entry = cache.get(name)
+def _repo_info(data: dict[str, Any]) -> dict[str, Any]:
+    return {k: data.get(k) for k in _REPO_FIELDS}
+
+
+class GitHubCache:
+    """GitHub API answers, cached on disk for a day (``.sitegen-cache/github.json``)."""
+
+    def __init__(self) -> None:
+        self.data: dict[str, Any] = {}
+        if CACHE.exists():
+            try:
+                self.data = json.loads(CACHE.read_text())
+            except ValueError:
+                self.data = {}
+        self.changed = False
+
+    def get(self, key: str, fetch) -> Any:
+        now = time.time()
+        entry = self.data.get(key)
         if not entry or now - entry.get("_fetched", 0) > CACHE_TTL:
-            fresh = _fetch_repo(name)
-            if fresh:
-                entry = {**fresh, "_fetched": now}
-                cache[name] = entry
-                changed = True
-        out[name] = entry or {}
-    if changed:
-        CACHE.parent.mkdir(exist_ok=True)
-        CACHE.write_text(json.dumps(cache, indent=1))
-    return out
+            fresh = fetch()
+            if fresh is not None:
+                entry = {"value": fresh, "_fetched": now}
+                self.data[key] = entry
+                self.changed = True
+        return (entry or {}).get("value")
+
+    def repo(self, name: str) -> dict[str, Any]:
+        return self.get(name, lambda: (lambda d: d and _repo_info(d))(_api(f"repos/{name}"))) or {}
+
+    def account(self, account: str) -> list[dict[str, Any]] | None:
+        """Public repositories owned by a user or organization."""
+        def fetch():
+            repos, page = [], 1
+            while True:
+                batch = _api(f"users/{account}/repos?type=owner&per_page=100&page={page}")
+                if batch is None:
+                    return None
+                repos += [_repo_info(r) for r in batch]
+                if len(batch) < 100:
+                    return repos
+                page += 1
+        return self.get(f"account:{account}", fetch)
+
+    def save(self) -> None:
+        if self.changed:
+            CACHE.parent.mkdir(exist_ok=True)
+            CACHE.write_text(json.dumps(self.data, indent=1))
+
+
+def _section_repos(section: dict[str, Any], gh: GitHubCache) -> list[dict[str, Any]]:
+    """Repositories of a section: listed explicitly (``repos``) and/or all the
+    public repositories of an account (``account``), minus ``exclude``."""
+    repos = []
+    for r in section.get("repos", []):
+        r = {"name": r} if isinstance(r, str) else dict(r)
+        repos.append({**gh.repo(r["name"]), **r})
+    if section.get("account"):
+        listed = {r["name"] for r in repos}
+        exclude = set(section.get("exclude", []))
+        min_stars = section.get("min_stars", 0)
+        auto = []
+        for m in gh.account(section["account"]) or []:
+            short = m["full_name"].split("/", 1)[1]
+            if (m.get("fork") or m.get("archived") or short.startswith(".")
+                    or short in exclude or m["full_name"] in exclude
+                    or m["full_name"] in listed
+                    or (m.get("stargazers_count") or 0) < min_stars):
+                continue
+            auto.append({**m, "name": m["full_name"]})
+        auto.sort(key=lambda m: (-(m.get("stargazers_count") or 0), m["name"].lower()))
+        repos += auto
+    return repos
+
+
+def _card(m: dict[str, Any]) -> str:
+    url = m.get("html_url") or f"https://github.com/{m['name']}"
+    owner, _, short = m["name"].partition("/")
+    title = m.get("title") or short
+    lang = m.get("language")
+    stats = []
+    if lang:
+        color = LANG_COLORS.get(lang, "var(--md-default-fg-color--light)")
+        stats.append(f'<span><i class="os-lang" style="background:{color}"></i>{esc(lang)}</span>')
+    if m.get("stargazers_count") is not None:
+        stats.append(f'<span>{icon("lucide/star")}{m["stargazers_count"]}</span>')
+    if m.get("forks_count") is not None:
+        stats.append(f'<span>{icon("lucide/git-fork")}{m["forks_count"]}</span>')
+    return (
+        "<li>"
+        f'<p class="os-name">{icon("fontawesome/brands/github")}'
+        f'<a href="{esc(url)}"><span class="os-owner">{esc(owner)}/</span>{esc(title)}</a></p>'
+        f'<p class="os-desc">{esc(m.get("description") or "")}</p>'
+        f'<p class="os-meta">{"".join(stats)}</p>'
+        "</li>"
+    )
 
 
 def opensource(sections: list[dict[str, Any]]) -> str:
-    names = []
-    for s in sections:
-        for r in s.get("repos", []):
-            names.append(r if isinstance(r, str) else r["name"])
-    meta = github_repos(names)
-    total_stars = sum(m.get("stargazers_count") or 0 for m in meta.values())
-    total_forks = sum(m.get("forks_count") or 0 for m in meta.values())
+    gh = GitHubCache()
+    resolved = [(s, _section_repos(s, gh)) for s in sections]
+    gh.save()
+    all_repos = {r["name"]: r for _, repos in resolved for r in repos}
+    have_meta = any(r.get("full_name") for r in all_repos.values())
+    total_stars = sum(r.get("stargazers_count") or 0 for r in all_repos.values())
+    total_forks = sum(r.get("forks_count") or 0 for r in all_repos.values())
 
     def tile(svg: str, value: int, label: str) -> str:
         return (
@@ -190,42 +261,24 @@ def opensource(sections: list[dict[str, Any]]) -> str:
         )
 
     out = []
-    if any(meta.values()):  # GitHub metadata available (online or cached)
+    if have_meta:  # GitHub metadata available (online or cached)
         out += [
             '<div class="os-stats">'
-            + tile("lucide/book-marked", len(names), "Repositories")
+            + tile("lucide/book-marked", len(all_repos), "Repositories")
             + tile("lucide/star", total_stars, "Stars")
             + tile("lucide/git-fork", total_forks, "Forks")
             + "</div>",
             "",
         ]
-    for s in sections:
+    for s, repos in resolved:
         out += [f"## {s['title']}", ""]
         if s.get("description"):
             out += [s["description"], ""]
-        cards = []
-        for r in s.get("repos", []):
-            r = {"name": r} if isinstance(r, str) else dict(r)
-            m = {**meta.get(r["name"], {}), **{k: v for k, v in r.items() if k != "name"}}
-            url = m.get("html_url") or f"https://github.com/{r['name']}"
-            owner, _, short = r["name"].partition("/")
-            title = m.get("title") or short
-            lang = m.get("language")
-            stats = []
-            if lang:
-                color = LANG_COLORS.get(lang, "var(--md-default-fg-color--light)")
-                stats.append(f'<span><i class="os-lang" style="background:{color}"></i>{esc(lang)}</span>')
-            if m.get("stargazers_count") is not None:
-                stats.append(f'<span>{icon("lucide/star")}{m["stargazers_count"]}</span>')
-            if m.get("forks_count") is not None:
-                stats.append(f'<span>{icon("lucide/git-fork")}{m["forks_count"]}</span>')
-            cards.append(
-                "<li>"
-                f'<p class="os-name">{icon("fontawesome/brands/github")}'
-                f'<a href="{esc(url)}"><span class="os-owner">{esc(owner)}/</span>{esc(title)}</a></p>'
-                f'<p class="os-desc">{esc(m.get("description") or "")}</p>'
-                f'<p class="os-meta">{"".join(stats)}</p>'
-                "</li>"
-            )
-        out += ['<div class="grid cards os-cards"><ul>' + "".join(cards) + "</ul></div>", ""]
+        if s.get("account"):
+            acc = s["account"]
+            out += [f'<p class="os-account">{icon("fontawesome/brands/github")}'
+                    f'<a href="https://github.com/{esc(acc)}">github.com/{esc(acc)}</a></p>', ""]
+        if repos:
+            out += ['<div class="grid cards os-cards"><ul>'
+                    + "".join(_card(r) for r in repos) + "</ul></div>", ""]
     return "\n".join(out)

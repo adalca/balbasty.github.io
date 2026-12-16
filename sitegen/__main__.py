@@ -4,11 +4,13 @@
     python -m sitegen import paper.bib --append   # add them to the library
     python -m sitegen bibtex -o publications.bib  # export the whole library
     python -m sitegen check                       # sanity-check the library
+    python -m sitegen cachebust site              # after `zensical build`
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import textwrap
 from pathlib import Path
@@ -23,7 +25,7 @@ LIBRARY = DATA / "publications.yaml"
 # Order in which entry fields are written to the YAML file
 FIELD_ORDER = [
     "key", "type", "category", "title", "authors", "venue", "journal",
-    "booktitle", "school", "editors", "volume", "number", "pages", "year",
+    "booktitle", "series", "school", "editors", "volume", "number", "pages", "year",
     "month", "publisher", "address", "doi", "arxiv", "biorxiv", "url",
     "links", "highlights", "selected", "abstract",
 ]
@@ -97,6 +99,7 @@ def cmd_bibtex(args: argparse.Namespace) -> int:
 def cmd_check(args: argparse.Namespace) -> int:
     data = publications.load(LIBRARY)
     errors = 0
+    warnings: list[str] = []
     seen = set()
     for i, e in enumerate(data["publications"]):
         where = e.get("key", f"#{i}")
@@ -123,8 +126,63 @@ def cmd_check(args: argparse.Namespace) -> int:
         if str(e.get("doi", "")).startswith("http"):
             print(f"{where}: doi should be bare (no https://doi.org/)")
             errors += 1
-    print(f"{len(data['publications'])} entries, {errors} problem(s)")
+        # house style (warnings: they do not fail the build)
+        warn = lambda msg: warnings.append(f"{where}: {msg}")  # noqa: E731
+        cat = e.get("category")
+        if cat == "preprint" and e.get("journal") not in (None, "arXiv", "bioRxiv", "medRxiv"):
+            warn(f"preprint journal should be 'arXiv', 'bioRxiv' or 'medRxiv', not {e['journal']!r}")
+        if cat == "preprint" and e.get("publisher"):
+            warn("preprints do not need a publisher")
+        if e.get("type") == "article" and cat == "journal":
+            if e.get("publisher"):
+                warn("journal articles do not need a publisher")
+            for field in ("volume", "pages"):
+                if not e.get(field):
+                    warn(f"journal article without '{field}'")
+        if e.get("type") == "inproceedings":
+            bt = e.get("booktitle", "")
+            if not re.search(r"\([^()]*\b(19|20)\d\d\)$", bt):
+                warn(f"booktitle should end with '(ACRONYM YEAR)': {bt!r}")
+            if not e.get("pages") and cat == "conference":
+                warn("proceedings paper without 'pages'")
+        if str(e.get("doi", "")).lower().startswith("10.48550/") and cat != "preprint":
+            warn("published paper with an arXiv DOI (use the publisher's DOI)")
+        if not e.get("venue"):
+            warn("no 'venue' (short badge label)")
+        if not (e.get("links") or {}).get("pdf"):
+            warn("no PDF link")
+    for w in warnings:
+        print("warning:", w)
+    print(f"{len(data['publications'])} entries, {errors} problem(s), {len(warnings)} warning(s)")
     return 1 if errors else 0
+
+
+def cmd_cachebust(args: argparse.Namespace) -> int:
+    """Append ``?v=<hash>`` to local CSS/JS links of the built site, so that
+    browsers fetch the new files after a deploy instead of a cached copy."""
+    import hashlib
+
+    site = Path(args.site)
+    pattern = re.compile(r'((?:href|src)=")([^":?#]+\.(?:css|js))(")')
+    hashes: dict[Path, str] = {}
+    n = 0
+    for page in site.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+
+        def add_hash(m: re.Match) -> str:
+            target = (page.parent / m.group(2)).resolve()
+            if not target.is_file():
+                return m.group(0)
+            if target not in hashes:
+                hashes[target] = hashlib.sha1(target.read_bytes()).hexdigest()[:10]
+            return f"{m.group(1)}{m.group(2)}?v={hashes[target]}{m.group(3)}"
+
+        new = pattern.sub(add_hash, text)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
+            n += 1
+    print(f"cache-busted {len(hashes)} asset(s) in {n} page(s)", file=sys.stderr)
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -144,6 +202,10 @@ def main(argv: list[str] | None = None) -> int:
 
     p = sub.add_parser("check", help="check the library for common mistakes")
     p.set_defaults(func=cmd_check)
+
+    p = sub.add_parser("cachebust", help="add content hashes to CSS/JS links of the built site")
+    p.add_argument("site", nargs="?", default="site", help="built site directory (default: site)")
+    p.set_defaults(func=cmd_cachebust)
 
     args = parser.parse_args(argv)
     return args.func(args)

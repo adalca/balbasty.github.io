@@ -180,7 +180,7 @@ def to_bibtex(
         ("author", " and ".join(names)),
         ("title", _protect_title(bibtex.escape(entry["title"]))),
     ]
-    for name in ("journal", "booktitle", "school"):
+    for name in ("journal", "booktitle", "series", "school"):
         if entry.get(name):
             fields.append((name, bibtex.escape(entry[name])))
     if entry.get("editors"):
@@ -356,7 +356,7 @@ def _venue_line(e: dict[str, Any]) -> str:
         else:
             parts.append(f"<em>{esc(container)}</em>")
     vol = ""
-    if e.get("volume"):
+    if e.get("volume") and e.get("type") == "article":
         vol = str(e["volume"])
         if e.get("number"):
             vol += f"({e['number']})"
