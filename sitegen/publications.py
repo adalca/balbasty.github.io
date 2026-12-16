@@ -400,7 +400,9 @@ class Renderer:
             text += f'<sup title="{esc(titles)}">{esc(mark)}</sup>'
         return text
 
-    def authors(self, authors: list[str]) -> str:
+    def authors(self, authors: list[str], key: str = "") -> str:
+        """Author list. Long lists are collapsed around the site owner, with
+        "+N more" toggles that expand the full list (CSS only, no JS)."""
         n = len(authors)
         visible = set(range(n))
         if n > self.max_head + self.max_tail + 2:
@@ -408,21 +410,30 @@ class Renderer:
             for i, a in enumerate(authors):
                 if name_key(split_mark(a)[0]) in self.me:
                     visible.add(i)
-        out = []
+        if len(visible) == n:
+            return "".join(
+                f'<span class="pub-author">{self._author(a)}{", " if i < n - 1 else ""}</span>'
+                for i, a in enumerate(authors)
+            )
+        toggle = f"authors-{key}"
+        out = [f'<input type="checkbox" class="pub-authors-toggle" id="{esc(toggle)}" hidden>']
         hidden_run = 0
         for i, author in enumerate(authors):
-            span = f'<span class="pub-author">{self._author(author)}</span>'
+            sep = ", " if i < n - 1 else ""
             if i in visible:
                 if hidden_run:
                     out.append(
-                        f'<button class="pub-more" type="button" '
-                        f'title="Show all authors">+{hidden_run}</button>'
+                        f'<label class="pub-more" for="{esc(toggle)}" '
+                        f'title="Show all {n} authors">+{hidden_run} more</label> '
                     )
                     hidden_run = 0
-                out.append(span)
+                out.append(f'<span class="pub-author">{self._author(author)}{sep}</span>')
             else:
                 hidden_run += 1
-                out.append(span.replace('class="pub-author"', 'class="pub-author" hidden'))
+                out.append(
+                    f'<span class="pub-author pub-author--extra">{self._author(author)}{sep}</span>'
+                )
+        out.append(f' <label class="pub-less" for="{esc(toggle)}">show less</label>')
         return "".join(out)
 
     # -- links --------------------------------------------------------------
@@ -507,7 +518,7 @@ class Renderer:
             f'<div class="pub-badge pub-badge--{cat}" title="{esc(CATEGORIES.get(cat, ""))}">{venue}</div>',
             '<div class="pub-body">',
             f'<div class="pub-title">{title}</div>',
-            f'<div class="pub-authors">{self.authors(e["authors"])}</div>',
+            f'<div class="pub-authors">{self.authors(e["authors"], e["key"])}</div>',
             f'<div class="pub-venue">{_venue_line(e)}</div>',
         ]
         hl = self.highlights(e)

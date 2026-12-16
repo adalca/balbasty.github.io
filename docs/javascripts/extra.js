@@ -5,7 +5,7 @@ function setupPublications() {
   const root = document.querySelector(".md-content");
   if (!root) return;
 
-  // Abstract / BibTeX toggles and "+N authors" buttons (all pages)
+  // Abstract / BibTeX toggles (all pages)
   root.querySelectorAll(".pub").forEach((pub) => {
     pub.querySelectorAll(".pub-toggle").forEach((btn) => {
       btn.setAttribute("aria-expanded", "false");
@@ -14,12 +14,6 @@ function setupPublications() {
         if (!panel) return;
         panel.hidden = !panel.hidden;
         btn.setAttribute("aria-expanded", String(!panel.hidden));
-      });
-    });
-    pub.querySelectorAll(".pub-more").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        pub.querySelectorAll(".pub-author[hidden]").forEach((a) => (a.hidden = false));
-        pub.querySelectorAll(".pub-more").forEach((b) => b.remove());
       });
     });
   });
