@@ -1,6 +1,72 @@
 ---
 ---
 
+@article{cerri2026binder,
+  abbr = {arXiv},
+  title={BINDER: A Latent Variable Model for Probabilistic Medical Image Registration},
+  author={Cerri, Stefano and Hassankhani, Amirhossein and Balbastre, Ya{\"e}l and Van Leemput, Koen},
+  journal={arXiv preprint arXiv:2609.19875},
+  doi = {10.48550/arXiv.2609.19875},
+  url = {https://arxiv.org/abs/2609.19875},
+  html = {https://arxiv.org/html/2609.19875},
+  pdf = {https://arxiv.org/pdf/2609.19875},
+  year={2026},
+  abstract = {
+    We propose a new probabilistic model for general-purpose medical image registration that builds upon the mutual information registration criterion. It centers around a spatial interpolation technique that assumes latent voxel-wise correspondences between the images being registered. By exploiting these latent variables, we derive dedicated optimization and MCMC sampling techniques that only involve closed-form iterative updates. When applied to nonlinear registration, an efficient demons-like optimization algorithm is obtained that shows robust out-of-the-box performance across a variety of monomodal and multimodal registration tasks. We also demonstrate a corresponding sampler that can quantify, for the first time, uncertainty in multimodal registration scenarios with very high-dimensional 3D deformations. Our code, which we call BINDER (Bayesian INference for DEformable Registration), is freely available at this https URL.
+  }
+}
+
+@article{schneider2026revisiting,
+  abbr = {bioRxiv},
+  title={Revisiting the auditory hemodynamic response function in the era of fast fMRI},
+  author={Schneider, Letitia and Zulfiqar, Isma and Balbastre, Ya{\"e}l and Holt, Lori L and Callaghan, Martina F and Dick, Frederic},
+  journal={bioRxiv},
+  year={2026},
+  doi = {10.64898/2026.06.24.734180},
+  url = {https://doi.org/10.64898/2026.06.24.734180},
+  html = {https://www.biorxiv.org/content/10.64898/2026.06.24.734180v1.full},
+  pdf = {https://www.biorxiv.org/content/10.64898/2026.06.24.734180v1.full.pdf},
+  abstract = {
+    Recent advances in fast fMRI now enable whole-brain imaging with a TR of ≤1 s, which has helped to rekindle interest in characterizing the blood oxygen level dependent hemodynamic response function (BOLD HRF). Recent studies in the visual system have found intra-areal differences in temporal response characteristics, as well as HRFs that were faster and narrower than predicted by standard models. The auditory system presents a unique challenge, in that neuronal populations must operate across timescales of microseconds to minutes, and the surface of auditory cortex in particular is intricately and heavily vascularized. Here, we used fast fMRI to characterise voxelwise auditory HRFs evoked by short naturalistic sounds, assessing HRF reproducibility and variability across sessions, participants, and independent datasets. Across two studies at 3 T, participants passively listened to short environmental sounds while fMRI and quantitative MRI data were acquired with a 1s TR. Voxelwise HRFs were estimated via novel cross-session alignment routine, and exclusion of large vascular contributions. We identified a diverse set of hemodynamically plausible response shapes, which were not consistently captured by standard HRF approaches. These responses were reproducible within participants across sessions and robust across two independent acquisitions. Using data-driven gamma models, we achieved stable estimates with relatively few runs, particularly in auditory temporal regions. Within auditory cortex, we observed reproducible spatial gradients in response timing and shape, with faster and higher magnitude responses in medial regions, and slower and lower magnitude responses laterally. Together, these findings demonstrate that auditory HRFs are diverse, reliable, and regionally specific, and highlight the value of fast fMRI and data-driven modelling for advancing interpretation of fMRI data.
+  }
+}
+
+@inproceedings{bintsi2026tractography,
+  abbr = {MICCAI},
+  title = {Tractography-driven synthetic data generation for fiber bundle segmentation in tracer histology},
+  author = {Bintsi, Kyriaki-Margarita and Makharia, Sparsh and Balbastre, Ya{\"e}l and Romero Avila, Joselyn and Lehman, Julia F and Haber, Suzanne N and Yendiki, Anastasia},
+  booktitle = {International Conference on Medical Image Computing and Computer-Assisted Intervention},
+  pages = {578--588},
+  year = {2026},
+  publisher = {Springer Nature Switzerland},
+  doi = {10.48550/arXiv.2606.26898},
+  arxiv = {2606.26898},
+  url = {https://arxiv.org/abs/2606.26898},
+  pdf = {https://arxiv.org/pdf/2606.26898},
+  html = {https://arxiv.org/html/2606.26898},
+  code = {https://github.com/lincbrain/synthetic-tracer-histology-segmentation},
+  abstract = {
+    Diffusion MRI (dMRI) tractography enables non-invasive reconstruction of white-matter pathways, but its accuracy is fundamentally limited by indirect, low-resolution measurements of axonal organization. Tracer injection studies in non-human primates provide a gold standard for validating dMRI tractography. This, however, requires time-consuming manual annotation of fiber bundles in histology sections. We propose a synthetic-data augmented framework for automated fiber bundle segmentation in macaque tracer histology. Our approach uses ex vivo dMRI tractography as a generative prior to synthesize 2D image patches for training. This provides us with sufficiently realistic foreground texture, which we compose with backgrounds from blockface photos and diversify via domain randomization. A 2D U-Net is trained on mixed real and synthetic patches. Experiments on held-out brains demonstrate improved generalization across brains and fiber bundle densities compared to training with real data only. Training with synthetic data only leads to poor performance, underscoring the need for real supervision. Overall, our approach achieves performance comparable to the state-of-the-art while requiring 3x less manually annotated data.
+  }
+}
+
+@inproceedings{gaibor2026axonsynth,
+  abbr = {CDMRI @ MICCAI},
+  title = {AxonSynth: Domain-Randomized Synthetic Data for Zero-Shot 3D Axon Segmentation in Light-Sheet Microscopy},
+  author = {Gaibor, Edward and Bintsi, Kyriaki-Margarita and Mauri, Chiara and {\"O}zen, Emine and Ureta, Carmen Luz Leiva and Bellatif, Zayneb and Maffei, Chiara and Li, Wenze and Wu, Zhuhao and Hillman, Elizabeth and others},
+  booktitle = {CDMRI 2026},
+  publisher = {Springer Nature Switzerland},
+  arxiv = {2609.31431},
+  doi = {10.48550/arXiv.2609.31431},
+  url = {https://arxiv.org/abs/2609.31431},
+  html = {https://arxiv.org/html/2609.31431},
+  pdf = {https://arxiv.org/pdf/2609.31431},
+  year = {2026},
+  abstract = {
+    Accurate segmentation of axons in 3D microscopy data is important for analyzing white-matter organization, but dense ground truth labels are expensive to obtain. Existing supervised axon segmentation methods rely on target-domain annotations and can be brittle when tissue type, species, modality, or acquisition conditions change. We present AxonSynth, a domain-randomized synthetic-data framework for training 3D axon segmentation models without manually annotated real training volumes. AxonSynth generates dense synthetic axon labels with orientation priors that reflect realistic fiber configurations and renders them with randomized density, contrast, bias fields, blur, and noise. A three-class 3D U-Net is trained to predict background, axon sheath and intra-axonal space. We evaluate zero-shot transfer on 10 held-out light-sheet microscopy (LSM) patches from macaque and human brain samples labeled with one of three axonal markers, comparing against calibrated thresholding and Frangi filtering using overlap, corrected detection, false-positive, and topology metrics. On macaque samples, AxonSynth achieved the best corrected Dice and corrected precision (0.826 and 0.851), compared with 0.765 and 0.754 for thresholding and 0.685 and 0.762 for Frangi. On human samples, corrected Dice was comparable to thresholding (0.857 vs. 0.868), while component-count error decreased from 22,504 to 3,377. Across all held-out patches, AxonSynth reduced component-count error in 10/10 patches and Euler-characteristic error in 8/10. These results show that synthetic-label domain randomization can reduce dependence on manual axon annotation while supporting synthetic-to-real 3D segmentation.
+  } 
+}
+
 @article {mauri2026vessynth,
   abbr = {bioRxiv},
 	author = {Mauri, Chiara and Mckenzie, Allison and Analoro, Cole and Yeon, Emma and Coviello, Rose and Mora, Jocelyn and Chollet, Etienne and Deden Binder, Lucas and Mahar, Ara and Lin, Stephanie and Benlahcen, Malak and Ream, Angelina and Jama, Aliyah and Garcia, Itzel and Tran, Nam and Onta, Priyanka and Wood, Sariya and Willis, Adam and Mahmood, Alisha and Sinoballa, Greisi and Malki, Akram and Tran, Kenton and Malireddy, Vennela and Onumajuru, Nkiruka and Lakshmanan, Sonia and Hercules Landaverde, Kaylee and Sidow, Rahama and Wood, David and Nguyen, Binh and Hernandez, Jiuver and Bernier, Maggie and Hunter, Jayvi and Malki, Achraf and Tum, Annabella and Chavez, Victoria and Shahu, Zenera and Vasi, Isabella and Visser, Abby and Ghaouta, Zahra and Bond, Felicia and Vigneshwaran, Rithika and Kirkpatrick, Emilia and Avalos Barbosa, Michelle and Rauh, Kathryn and Herisse, Rogeny and Garcia Pallares, Erendira and Zeng, Xiangrui and Varadarajan, Divya and Wang, Hui and Magnain, Caroline and Edlow, Brain L. and Hoffmann, Malte and Fischl, Bruce and Balbastre, Yael},
@@ -95,35 +161,35 @@
   abstract={The magnetoencephalographic and electroencephalographic (M/EEG) source reconstruction problem is an ill-posed model inversion, so it must be constrained by imposing biologically and physically plausible assumptions. Different M/EEG source reconstruction methods entail different assumptions about the underlying current distribution, yet all produce subjectively plausible current estimates. This work aims to develop an objective method that can be used to test any M/EEG analysis pathway. We make use of advances in diffeomorphic brain shape modeling to construct a set of parametrically deformable cortical surfaces that are representative of the population. These deformed (surrogate) brains provide a quantifiable parametric distortion from the ground-truth anatomy. If the current flow giving rise to the MEG data were generated on the true cortical manifold, MEG current estimates should be selective of the true anatomy. We show in simulation and with empirical data how the correct reconstruction assumptions depend closely on the true anatomy. We present a method to quantify the performance of MEG source reconstruction algorithms (and metrics of fit) in terms of millimeters of distortion.}
 }
 
-@article {puonti2025fast,
-  abbr = {bioRxiv},
+@article {puonti2026fast,
+  abbr = {Imag. Neusoci.},
   author = {Puonti, Oula and Nolan, Jackson and Dicamillo, Robert and Balbastre, Yael and Casamitjana, Adria and Mancini, Matteo and Robinson, Eleanor and Peter, Loic and Annunziata, Roberto and Althonayan, Juri and Crampsie, Shauna and Blackburn, Emily and Billot, Benjamin and Atzeni, Alessia and Schmidt, Peter and Hughes, James and Augustinack, Jean and Edlow, Brian and Z{\"o}llei, Lilla and Thomas, David L and Kliemann, Dorit and Bocchetta, Martina and Strand, Catherine and Holton, Janice and Jaunmuktane, Zane and Iglesias, Juan Eugenio},
   title = {Fast segmentation with the NextBrain histological atlas},
-  year = {2025},
-  doi = {10.1101/2025.09.22.673638},
+  year = {2026},
+  doi = {10.1162/IMAG.a.1244},
   biorxiv = {10.1101/2025.09.22.673638},
-  publisher = {Cold Spring Harbor Laboratory},
+  journal = {Imaging Neuroscience},
+  publisher = {MIT Press, 255 Main Street, 9th Floor, Cambridge, Massachusetts 02142, USA},
   abstract = {Structural brain analysis at the subregion level offers critical insights into healthy aging and neurodegenerative diseases. The NextBrain histological atlas was recently introduced to support such fine-grained investigations, but its existing Bayesian segmentation framework remains computationally prohibitive, particularly for large-scale studies. We present a new, open-source tool that dramatically accelerates segmentation using a hybrid approach combining: machine learning, contrast-adaptive segmentation; target-specific image synthesis; and fast diffeomorphic registration (all three with GPU support). Our method enables highly granular segmentation of brain MRI scans of any resolution and contrast (in vivo or ex vivo) at a fraction of the computational cost of the original method (\&lt;5 minutes on a GPU). We validate our tool on four different modalities (in vivo MRI, ex vivo MRI, HiP-CT, and photography) across a total of approximately 4,000 brain scans. Our results demonstrate that the accelerated approach achieves comparable accuracy to the original method in terms of Dice scores, while reducing runtime by over an order of magnitude. This work enables high-resolution anatomical analysis at unprecedented scale and flexibility, providing a practical solution for large neuroimaging studies. Our tool is publicly available in FreeSurfer (https://surfer.nmr.mgh.harvard.edu/fswiki/HistoAtlasSegmentation).Competing Interest StatementThe authors have declared no competing interest.National Institutes of Health, https://ror.org/01cwqze88, 1RF1MH123195, 1R01AG070988, 1UM1MH130981, 1RF1AG080371, 1R21NS138995European Research Council, https://ror.org/0472cxd90, 677697Alzheimer{\textquoteright}s Society, AS-JF-19a-004- 517AlzheimerM-BM-^Rs Research UK, ARUK-PPG2023B-013Lundbeck Foundation, https://ror.org/03hz8wd80, R360M-BM-^V2021M-BM-^V39Italian National Institute of HealthWellcome Trust, https://ror.org/029chgv08, 213722/Z/18/ZNational Institute for Health and Care Research University College London Hospitals Biomedical Research Centre},
-  url = {https://www.biorxiv.org/content/early/2025/09/25/2025.09.22.673638},
-  html = {https://www.biorxiv.org/content/10.1101/2025.09.22.673638v1.full},
-  eprint = {https://www.biorxiv.org/content/early/2025/09/25/2025.09.22.673638.full.pdf},
-  pdf = {https://www.biorxiv.org/content/early/2025/09/25/2025.09.22.673638.full.pdf},
-  journal = {bioRxiv},
+  url = {https://doi.org/10.1162/IMAG.a.1244},
+  html = {https://doi.org/10.1162/IMAG.a.1244},
+  eprint = {https://direct.mit.edu/imag/article-pdf/doi/10.1162/IMAG.a.1244/2597530/imag.a.1244.pdf},
+  pdf = {https://direct.mit.edu/imag/article-pdf/doi/10.1162/IMAG.a.1244/2597530/imag.a.1244.pdf},
   code = {https://surfer.nmr.mgh.harvard.edu/fswiki/HistoAtlasSegmentation}
 }
 
-@article{josephs2025morse,
-  abbr={arXiv},
+@article{josephs2026morse,
+  abbr={MAGMA},
   title={MORSE: Multiple Orthogonal Reference Sensitivity Encoding},
   author={Oliver Josephs and Barbara Dymerska and Nadine N. Graedel and Yael Balbastre and Nadege Corbin and Martina F. Callaghan},
   author_annot = {†;†;;;;},
-  journal={arXiv},
-  year={2025},
-  doi={10.48550/arXiv.2510.09098},
+  journal={Magnetic Resonance Materials in Physics, Biology and Medicine},
+  year={2026},
+  doi={10.1007/s10334-026-01387-y},
   arxiv={2510.09098},
-  url={https://arxiv.org/abs/2510.09098},
-  html={https://arxiv.org/abs/2510.09098},
-  pdf={https://arxiv.org/pdf/2510.09098},
+  url={https://doi.org/10.1007/s10334-026-01387-y},
+  html={https://doi.org/10.1007/s10334-026-01387-y},
+  pdf={https://link.springer.com/content/pdf/10.1007/s10334-026-01387-y.pdf},
   code={https://github.com/fil-physics/gadgetron-matlab},
   data={https://zenodo.org/records/13737462},
   abstract = {
