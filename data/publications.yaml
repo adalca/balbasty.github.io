@@ -1,0 +1,2642 @@
+# Publication library -- the single source of truth for the publications page,
+# the "selected publications" on the home page and the BibTeX export.
+#
+#   * Add a paper by hand (see the schema in sitegen/publications.py), or
+#     convert a BibTeX entry with:   python -m sitegen import paper.bib --append
+#   * Export everything as BibTeX:   python -m sitegen bibtex -o balbastre.bib
+#   * Check for mistakes:            python -m sitegen check
+#
+# Authors are written "Last, First", optionally followed by a mark (see `marks`).
+
+# Name variants of the site owner (highlighted in author lists)
+me:
+  - Balbastre, Yaël
+  - Balbastre, Yael
+
+# Author marks. `annotation` is the biblatex data annotation used in the
+# BibTeX export (author+an = {1=cofirst; 2=cofirst}).
+marks:
+  "†":
+    label: Equal contribution
+    annotation: cofirst
+  "*":
+    label: Equal contribution (second authors)
+    annotation: cosecond
+  "‡":
+    label: Equal supervision
+    annotation: colast
+
+# Co-author homepages (authors are matched on last name + first initial)
+people:
+  Ashburner, John: https://profiles.ucl.ac.uk/10283-john-ashburner
+  Brudfors, Mikael: https://github.com/brudfors
+  Callaghan, Martina: https://profiles.ucl.ac.uk/36016-martina-callaghan
+  Dalca, Adrian: https://www.mit.edu/~adalca/
+  Delzescaux, Thierry: https://jacob.cea.fr/drf/ifrancoisjacob/english/Pages/Departments/MIRCen/ResearchThemes/brain-aging.aspx
+  Fischl, Bruce: https://www.martinos.org/faculty/fischl-bruce/
+  Iglesias, Juan Eugenio: https://www.martinos.org/faculty/juan-eugenio-iglesias/
+  Mangin, Jean-François: https://baobab.neurospin.fr
+  Yendiki, Anastasia: https://www.martinos.org/faculty/yendiki-anastasia-2/
+  Young, Sean: https://seaniyoung.com
+
+publications:
+
+  - key: cerri2026binder
+    type: article
+    title: 'BINDER: A Latent Variable Model for Probabilistic Medical Image Registration'
+    authors:
+      - Cerri, Stefano
+      - Hassankhani, Amirhossein
+      - Balbastre, Yaël
+      - Van Leemput, Koen
+    venue: arXiv
+    journal: arXiv preprint arXiv:2609.19875
+    year: 2026
+    doi: 10.48550/arXiv.2609.19875
+    arxiv: '2609.19875'
+    url: https://arxiv.org/abs/2609.19875
+    links:
+      html: https://arxiv.org/html/2609.19875
+      pdf: https://arxiv.org/pdf/2609.19875
+    abstract: |
+      We propose a new probabilistic model for general-purpose medical image
+      registration that builds upon the mutual information registration criterion.
+      It centers around a spatial interpolation technique that assumes latent
+      voxel-wise correspondences between the images being registered. By
+      exploiting these latent variables, we derive dedicated optimization and MCMC
+      sampling techniques that only involve closed-form iterative updates. When
+      applied to nonlinear registration, an efficient demons-like optimization
+      algorithm is obtained that shows robust out-of-the-box performance across a
+      variety of monomodal and multimodal registration tasks. We also demonstrate
+      a corresponding sampler that can quantify, for the first time, uncertainty
+      in multimodal registration scenarios with very high-dimensional 3D
+      deformations. Our code, which we call BINDER (Bayesian INference for
+      DEformable Registration), is freely available at this https URL.
+
+  - key: schneider2026revisiting
+    type: article
+    title: Revisiting the auditory hemodynamic response function in the era of fast fMRI
+    authors:
+      - Schneider, Letitia
+      - Zulfiqar, Isma
+      - Balbastre, Yaël
+      - Holt, Lori L
+      - Callaghan, Martina F
+      - Dick, Frederic
+    venue: bioRxiv
+    journal: bioRxiv
+    year: 2026
+    doi: 10.64898/2026.06.24.734180
+    url: https://doi.org/10.64898/2026.06.24.734180
+    links:
+      html: https://www.biorxiv.org/content/10.64898/2026.06.24.734180v1.full
+      pdf: https://www.biorxiv.org/content/10.64898/2026.06.24.734180v1.full.pdf
+    abstract: |
+      Recent advances in fast fMRI now enable whole-brain imaging with a TR of ≤1
+      s, which has helped to rekindle interest in characterizing the blood oxygen
+      level dependent hemodynamic response function (BOLD HRF). Recent studies in
+      the visual system have found intra-areal differences in temporal response
+      characteristics, as well as HRFs that were faster and narrower than
+      predicted by standard models. The auditory system presents a unique
+      challenge, in that neuronal populations must operate across timescales of
+      microseconds to minutes, and the surface of auditory cortex in particular is
+      intricately and heavily vascularized. Here, we used fast fMRI to
+      characterise voxelwise auditory HRFs evoked by short naturalistic sounds,
+      assessing HRF reproducibility and variability across sessions, participants,
+      and independent datasets. Across two studies at 3 T, participants passively
+      listened to short environmental sounds while fMRI and quantitative MRI data
+      were acquired with a 1s TR. Voxelwise HRFs were estimated via novel cross-
+      session alignment routine, and exclusion of large vascular contributions. We
+      identified a diverse set of hemodynamically plausible response shapes, which
+      were not consistently captured by standard HRF approaches. These responses
+      were reproducible within participants across sessions and robust across two
+      independent acquisitions. Using data-driven gamma models, we achieved stable
+      estimates with relatively few runs, particularly in auditory temporal
+      regions. Within auditory cortex, we observed reproducible spatial gradients
+      in response timing and shape, with faster and higher magnitude responses in
+      medial regions, and slower and lower magnitude responses laterally.
+      Together, these findings demonstrate that auditory HRFs are diverse,
+      reliable, and regionally specific, and highlight the value of fast fMRI and
+      data-driven modelling for advancing interpretation of fMRI data.
+
+  - key: bintsi2026tractography
+    type: inproceedings
+    title: Tractography-driven synthetic data generation for fiber bundle segmentation in tracer histology
+    authors:
+      - Bintsi, Kyriaki-Margarita
+      - Makharia, Sparsh
+      - Balbastre, Yaël
+      - Romero Avila, Joselyn
+      - Lehman, Julia F
+      - Haber, Suzanne N
+      - Yendiki, Anastasia
+    venue: MICCAI
+    booktitle: International Conference on Medical Image Computing and Computer-Assisted Intervention
+    pages: 578-588
+    year: 2026
+    publisher: Springer Nature Switzerland
+    doi: 10.48550/arXiv.2606.26898
+    arxiv: '2606.26898'
+    url: https://arxiv.org/abs/2606.26898
+    links:
+      html: https://arxiv.org/html/2606.26898
+      pdf: https://arxiv.org/pdf/2606.26898
+      code: https://github.com/lincbrain/synthetic-tracer-histology-segmentation
+    abstract: |
+      Diffusion MRI (dMRI) tractography enables non-invasive reconstruction of
+      white-matter pathways, but its accuracy is fundamentally limited by
+      indirect, low-resolution measurements of axonal organization. Tracer
+      injection studies in non-human primates provide a gold standard for
+      validating dMRI tractography. This, however, requires time-consuming manual
+      annotation of fiber bundles in histology sections. We propose a synthetic-
+      data augmented framework for automated fiber bundle segmentation in macaque
+      tracer histology. Our approach uses ex vivo dMRI tractography as a
+      generative prior to synthesize 2D image patches for training. This provides
+      us with sufficiently realistic foreground texture, which we compose with
+      backgrounds from blockface photos and diversify via domain randomization. A
+      2D U-Net is trained on mixed real and synthetic patches. Experiments on
+      held-out brains demonstrate improved generalization across brains and fiber
+      bundle densities compared to training with real data only. Training with
+      synthetic data only leads to poor performance, underscoring the need for
+      real supervision. Overall, our approach achieves performance comparable to
+      the state-of-the-art while requiring 3x less manually annotated data.
+
+  - key: gaibor2026axonsynth
+    type: inproceedings
+    title: 'AxonSynth: Domain-Randomized Synthetic Data for Zero-Shot 3D Axon Segmentation in Light-Sheet Microscopy'
+    authors:
+      - Gaibor, Edward
+      - Bintsi, Kyriaki-Margarita
+      - Mauri, Chiara
+      - Özen, Emine
+      - Ureta, Carmen Luz Leiva
+      - Bellatif, Zayneb
+      - Maffei, Chiara
+      - Li, Wenze
+      - Wu, Zhuhao
+      - Hillman, Elizabeth
+      - others
+    venue: CDMRI @ MICCAI
+    booktitle: Computational Diffusion MRI (CDMRI @ MICCAI 2026)
+    year: 2026
+    publisher: Springer Nature Switzerland
+    doi: 10.48550/arXiv.2609.31431
+    arxiv: '2609.31431'
+    url: https://arxiv.org/abs/2609.31431
+    links:
+      html: https://arxiv.org/html/2609.31431
+      pdf: https://arxiv.org/pdf/2609.31431
+    abstract: |
+      Accurate segmentation of axons in 3D microscopy data is important for
+      analyzing white-matter organization, but dense ground truth labels are
+      expensive to obtain. Existing supervised axon segmentation methods rely on
+      target-domain annotations and can be brittle when tissue type, species,
+      modality, or acquisition conditions change. We present AxonSynth, a domain-
+      randomized synthetic-data framework for training 3D axon segmentation models
+      without manually annotated real training volumes. AxonSynth generates dense
+      synthetic axon labels with orientation priors that reflect realistic fiber
+      configurations and renders them with randomized density, contrast, bias
+      fields, blur, and noise. A three-class 3D U-Net is trained to predict
+      background, axon sheath and intra-axonal space. We evaluate zero-shot
+      transfer on 10 held-out light-sheet microscopy (LSM) patches from macaque
+      and human brain samples labeled with one of three axonal markers, comparing
+      against calibrated thresholding and Frangi filtering using overlap,
+      corrected detection, false-positive, and topology metrics. On macaque
+      samples, AxonSynth achieved the best corrected Dice and corrected precision
+      (0.826 and 0.851), compared with 0.765 and 0.754 for thresholding and 0.685
+      and 0.762 for Frangi. On human samples, corrected Dice was comparable to
+      thresholding (0.857 vs. 0.868), while component-count error decreased from
+      22,504 to 3,377. Across all held-out patches, AxonSynth reduced component-
+      count error in 10/10 patches and Euler-characteristic error in 8/10. These
+      results show that synthetic-label domain randomization can reduce dependence
+      on manual axon annotation while supporting synthetic-to-real 3D
+      segmentation.
+
+  - key: mauri2026vessynth
+    type: article
+    title: 'VesSynth: Tubes Are All You Need for Robust Cross-Scale Cross-Modal 3D Vessel Segmentation'
+    authors:
+      - Mauri, Chiara
+      - Mckenzie, Allison
+      - Analoro, Cole
+      - Yeon, Emma
+      - Coviello, Rose
+      - Mora, Jocelyn
+      - Chollet, Etienne
+      - Deden Binder, Lucas
+      - Mahar, Ara
+      - Lin, Stephanie
+      - Benlahcen, Malak
+      - Ream, Angelina
+      - Jama, Aliyah
+      - Garcia, Itzel
+      - Tran, Nam
+      - Onta, Priyanka
+      - Wood, Sariya
+      - Willis, Adam
+      - Mahmood, Alisha
+      - Sinoballa, Greisi
+      - Malki, Akram
+      - Tran, Kenton
+      - Malireddy, Vennela
+      - Onumajuru, Nkiruka
+      - Lakshmanan, Sonia
+      - Hercules Landaverde, Kaylee
+      - Sidow, Rahama
+      - Wood, David
+      - Nguyen, Binh
+      - Hernandez, Jiuver
+      - Bernier, Maggie
+      - Hunter, Jayvi
+      - Malki, Achraf
+      - Tum, Annabella
+      - Chavez, Victoria
+      - Shahu, Zenera
+      - Vasi, Isabella
+      - Visser, Abby
+      - Ghaouta, Zahra
+      - Bond, Felicia
+      - Vigneshwaran, Rithika
+      - Kirkpatrick, Emilia
+      - Avalos Barbosa, Michelle
+      - Rauh, Kathryn
+      - Herisse, Rogeny
+      - Garcia Pallares, Erendira
+      - Zeng, Xiangrui
+      - Varadarajan, Divya
+      - Wang, Hui
+      - Magnain, Caroline
+      - Edlow, Brian L.
+      - Hoffmann, Malte ‡
+      - Fischl, Bruce ‡
+      - Balbastre, Yael ‡
+    venue: bioRxiv
+    journal: bioRxiv
+    year: 2026
+    publisher: Cold Spring Harbor Laboratory
+    doi: 10.64898/2026.04.01.715909
+    biorxiv: 10.64898/2026.04.01.715909
+    url: https://www.biorxiv.org/content/early/2026/04/06/2026.04.01.715909
+    links:
+      pdf: https://www.biorxiv.org/content/early/2026/04/06/2026.04.01.715909.full.pdf
+      code: https://github.com/chiara-mauri/VesSynth
+    selected: true
+    abstract: |
+      The cerebral vasculature is central to brain function, with alterations
+      linked to numerous cerebrovascular and neurological disorders. Yet, no
+      single imaging modality can capture the entire cerebral vascular network in
+      humans. Instead, an array of techniques are sensitized to different spatial
+      scales, while trading off resolution for coverage. Magnetic Resonance
+      Imaging (MRI) typically resolves only large pial vessels, while high-
+      resolution microscopy allows micrometer-scale vessels to be mapped over
+      limited spatial extents. These techniques must therefore be combined to
+      obtain a complete mapping of the cerebral angioarchitecture, which
+      underscores the need for automatic, cross-modal vessel segmentation. Here,
+      we introduce VesSynth, a flexible vessel segmentation framework that
+      achieves state-of-the-art accuracy across multiple modalities and spatial
+      resolutions (MR, optical and X-ray imaging), despite being trained entirely
+      on synthetic data. By enabling consistent vascular mapping across scales,
+      this framework paves the way to comprehensive investigation of
+      cerebrovascular organization and its role in health and disease.
+
+  - key: chourrout2026hierarchical
+    type: article
+    title: Hierarchical X-ray microscopy and mesoscopic diffusion MRI in the same brain reveal the human connectome across scales
+    authors:
+      - Chourrout, Matthieu †
+      - Gong, Ting †
+      - Schalek, Richard †
+      - Keenlyside, Andrew
+      - Balbastre, Yael
+      - Karlupia, Neha
+      - Gonzales, Ricardo A.
+      - Huszar, Istvan N.
+      - Wanjau, Eric
+      - Brunet, Joseph
+      - Urban, Theresa
+      - Dejea, Hector
+      - Stansby, David
+      - Gunalan, Kabilar
+      - Glickman, Bess
+      - Gaibor, Edward J.
+      - Scherick, James J.
+      - Bintsi, Kyriaki-Margarita
+      - Mauri, Chiara
+      - Analoro, Cole
+      - Ghosh, Satrajit S.
+      - Bellier, Alexandre
+      - Fischl, Bruce R.
+      - Augustinack, Jean
+      - Tafforeau, Paul
+      - Maffei, Chiara
+      - Lee, Peter D.
+      - Lichtman, Jeff W. ‡
+      - Yendiki, Anastasia ‡
+      - Walsh, Claire L. ‡
+    venue: bioRxiv
+    journal: bioRxiv
+    year: 2026
+    publisher: Cold Spring Harbor Laboratory
+    doi: 10.64898/2026.04.02.716198
+    biorxiv: 10.64898/2026.04.02.716198
+    url: https://www.biorxiv.org/content/early/2026/04/06/2026.04.02.716198
+    links:
+      pdf: https://www.biorxiv.org/content/early/2026/04/06/2026.04.02.716198.full.pdf
+      code: https://github.com/UCL-MXI-Bio/2026-chourrout-linc-dmri-xray-pipeline
+      data: https://dandiarchive.org/dandiset/001278
+    abstract: |
+      We present a multimodal pipeline for 3D imaging of cerebral white-matter
+      architecture across scales, from whole-brain axonal projections down to
+      individual myelinated axons. After diffusion MRI, an adult ex vivo human
+      hemisphere undergoes label-free imaging with Hierarchical Phase-Contrast
+      Tomography (HiP-CT) from 20 μm/voxel in the whole hemisphere to 2 μm/voxel
+      in areas of interest, with intrinsic cross-scale alignment. A 4 cm tissue
+      block extracted from the hemisphere is reimaged with HiP-CT at 0.857
+      μm/voxel, enabling direct visualisation of single myelinated axons. After
+      osmium staining, micro-CT at 0.364 μm/voxel and electron microscopy at 4
+      nm/voxel are acquired in biopsies from the tissue block to validate the
+      presence of myelinated axons in the label-free HiP-CT contrast. Spanning
+      three orders of magnitude in resolution, these co-registered multimodal
+      datasets bridge microscopic wiring and macroscopic brain organisation,
+      providing a foundation for anatomically grounded whole-brain connectomics.
+
+  - key: wanjau2026bridging
+    type: article
+    title: Bridging the microstructural gap in human connectomics using hierarchical phase-contrast tomography as a reference for diffusion MRI in the human brain
+    authors:
+      - Wanjau, Eric
+      - Chourrout, Matthieu
+      - Maffei, Chiara
+      - Balbastre, Yael
+      - Keenlyside, Andrew
+      - Brunet, Joseph
+      - Sharma, Aikta
+      - Huang, Susie Y
+      - Tafforeau, Paul
+      - Fischl, Bruce
+      - Yendiki, Anastasia
+      - Lee, Peter D
+      - Walsh, Claire
+    venue: bioRxiv
+    journal: bioRxiv
+    year: 2026
+    publisher: Cold Spring Harbor Laboratory
+    doi: 10.64898/2026.04.02.715729
+    biorxiv: 10.64898/2026.04.02.715729
+    url: https://www.biorxiv.org/content/early/2026/04/06/2026.04.02.715729
+    links:
+      pdf: https://www.biorxiv.org/content/early/2026/04/06/2026.04.02.715729.full.pdf
+      code: https://github.com/R-icntay/towards_dmri_hipct
+      data: https://human-organ-atlas.esrf.fr
+    abstract: |
+      Diffusion MRI (dMRI) allows us to image the human connectome non-invasively,
+      yet it provides indirect estimates of axonal orientations based on the
+      diffusion of water molecules in millimeter-scale voxels, hence struggling to
+      resolve complex micrometer-scale fiber geometries. Invasive methods for
+      imaging axonal orientations ex vivo, e.g. histology, are destructive and
+      limited to small volumes, creating a critical need for a non-destructive
+      modality for imaging microscopic fiber orientations in 3D. Here, we use
+      Hierarchical Phase-Contrast Tomography (HiP-CT) to characterize white matter
+      architecture at the microscale. Applying structure-tensor analysis to HiP-CT
+      data, we compute fiber Orientation Distribution Functions and perform
+      tractography analogous to dMRI. Across multiple brain regions, HiP-CT
+      derived fiber architecture shows strong correspondence with that derived
+      from dMRI while revealing substantially greater microstructural complexity.
+      Despite its label-free nature, we demonstrate that vascular structures
+      minimally confound HiP-CT orientation estimates. These results establish
+      HiP-CT as a reference microscopic modality that can complement dMRI in
+      multi-scale studies of white-matter organization.
+
+  - key: chourrout2026ebb
+    type: article
+    title: 'The Extremely Brilliant Brain: An Isotropic Microscale Human Brain Dataset'
+    authors:
+      - Chourrout, Matthieu
+      - Keenlyside, Andrew
+      - Wanjau, Eric
+      - Balbastre, Yael
+      - Yagis, Ekin
+      - Brunet, Joseph
+      - Stansby, David
+      - Engel, Klaus
+      - Gui, Xiaoyun
+      - Thönnißen, Julia
+      - Dickscheid, Timo
+      - Lamalle, Laurent
+      - Bellier, Alexandre
+      - Vivekananda, Umesh
+      - Tafforeau, Paul
+      - Lee, Peter D.
+      - Walsh, Claire L.
+    venue: bioRxiv
+    journal: bioRxiv
+    year: 2026
+    publisher: Cold Spring Harbor Laboratory
+    doi: 10.64898/2026.01.27.702076
+    biorxiv: 10.64898/2026.01.27.702076
+    url: https://www.biorxiv.org/content/early/2026/02/02/2026.01.27.702076
+    links:
+      html: https://www.biorxiv.org/content/early/2026/02/02/2026.01.27.702076.full
+      pdf: https://www.biorxiv.org/content/early/2026/02/02/2026.01.27.702076.full.pdf
+      code: https://github.com/UCL-MXI-Bio/2025-chourrout-extremely-brilliant-brain
+      data: https://www.ebi.ac.uk/biostudies/bioimages/studies/S-BIAD1939
+    abstract: |
+      We present an isotropic 7.72 µm/voxel post-mortem human brain dataset
+      acquired using Hierarchical Phase-Contrast Tomography (HiP-CT) at the ESRF
+      Extremely Brilliant Source, beamline BM18. This fills a critical gap between
+      whole-brain MRI at 100 µm resolution and serial-section histological
+      reconstructions at 20 µm or finer. HiP-CT contrast, derived from X-ray phase
+      shifts, enables rich 3D visualisation of complex neuroanatomy including
+      white-matter bundles, microvasculature, and sub-nuclei. We provide open-
+      source workflows for online data exploration, subvolume download,
+      segmentation, and reintegration of analyses into the full dataset. We
+      demonstrate the potential of this resource by tracing vasculature over long
+      distances, segmenting nuclei, and extracting whitematter orientations with
+      3D structure-tensor analysis. High-resolution human brain datasets are
+      transformative for quantitative neuroanatomy, circuit mapping, and
+      validation of clinical imaging; this openly available resource is a critical
+      step for global access to next-generation multiscale brain imaging.
+
+  - key: lopez2026distorting
+    type: article
+    title: Distorting anatomy to test MEG models and metrics
+    authors:
+      - Lopez, Jose David
+      - Balbastre, Yael
+      - Ashburner, John
+      - Bonaiuto, James
+      - Barnes, Gareth
+    venue: Imag. Neurosci.
+    journal: Imaging Neuroscience
+    year: 2026
+    doi: 10.1162/IMAG.a.1189
+    biorxiv: 10.1101/2025.04.03.646622
+    url: https://doi.org/10.1162/IMAG.a.1189
+    links:
+      pdf: https://direct.mit.edu/imag/article-pdf/doi/10.1162/IMAG.a.1189/2587228/imag.a.1189.pdf
+      code: https://github.com/barnesgr123/spm_distort
+      data: https://figshare.com/s/e3ff829753a76bcfda22
+    abstract: |
+      The magnetoencephalographic and electroencephalographic (M/EEG) source
+      reconstruction problem is an ill-posed model inversion, so it must be
+      constrained by imposing biologically and physically plausible assumptions.
+      Different M/EEG source reconstruction methods entail different assumptions
+      about the underlying current distribution, yet all produce subjectively
+      plausible current estimates. This work aims to develop an objective method
+      that can be used to test any M/EEG analysis pathway. We make use of advances
+      in diffeomorphic brain shape modeling to construct a set of parametrically
+      deformable cortical surfaces that are representative of the population.
+      These deformed (surrogate) brains provide a quantifiable parametric
+      distortion from the ground-truth anatomy. If the current flow giving rise to
+      the MEG data were generated on the true cortical manifold, MEG current
+      estimates should be selective of the true anatomy. We show in simulation and
+      with empirical data how the correct reconstruction assumptions depend
+      closely on the true anatomy. We present a method to quantify the performance
+      of MEG source reconstruction algorithms (and metrics of fit) in terms of
+      millimeters of distortion.
+
+  - key: puonti2026fast
+    type: article
+    title: Fast segmentation with the NextBrain histological atlas
+    authors:
+      - Puonti, Oula
+      - Nolan, Jackson
+      - Dicamillo, Robert
+      - Balbastre, Yael
+      - Casamitjana, Adria
+      - Mancini, Matteo
+      - Robinson, Eleanor
+      - Peter, Loic
+      - Annunziata, Roberto
+      - Althonayan, Juri
+      - Crampsie, Shauna
+      - Blackburn, Emily
+      - Billot, Benjamin
+      - Atzeni, Alessia
+      - Schmidt, Peter
+      - Hughes, James
+      - Augustinack, Jean
+      - Edlow, Brian
+      - Zöllei, Lilla
+      - Thomas, David L
+      - Kliemann, Dorit
+      - Bocchetta, Martina
+      - Strand, Catherine
+      - Holton, Janice
+      - Jaunmuktane, Zane
+      - Iglesias, Juan Eugenio
+    venue: Imag. Neurosci.
+    journal: Imaging Neuroscience
+    year: 2026
+    publisher: MIT Press
+    doi: 10.1162/IMAG.a.1244
+    biorxiv: 10.1101/2025.09.22.673638
+    url: https://doi.org/10.1162/IMAG.a.1244
+    links:
+      pdf: https://direct.mit.edu/imag/article-pdf/doi/10.1162/IMAG.a.1244/2597530/imag.a.1244.pdf
+      code: https://surfer.nmr.mgh.harvard.edu/fswiki/HistoAtlasSegmentation
+    abstract: |
+      Structural brain analysis at the subregion level offers critical insights
+      into healthy aging and neurodegenerative diseases. The NextBrain
+      histological atlas was recently introduced to support such fine-grained
+      investigations, but its existing Bayesian segmentation framework remains
+      computationally prohibitive, particularly for large-scale studies. We
+      present a new, open-source tool that dramatically accelerates segmentation
+      using a hybrid approach combining: machine learning, contrast-adaptive
+      segmentation; target-specific image synthesis; and fast diffeomorphic
+      registration (all three with GPU support). Our method enables highly
+      granular segmentation of brain MRI scans of any resolution and contrast (in
+      vivo or ex vivo) at a fraction of the computational cost of the original
+      method (&lt;5 minutes on a GPU). We validate our tool on four different
+      modalities (in vivo MRI, ex vivo MRI, HiP-CT, and photography) across a
+      total of approximately 4,000 brain scans. Our results demonstrate that the
+      accelerated approach achieves comparable accuracy to the original method in
+      terms of Dice scores, while reducing runtime by over an order of magnitude.
+      This work enables high-resolution anatomical analysis at unprecedented scale
+      and flexibility, providing a practical solution for large neuroimaging
+      studies. Our tool is publicly available in FreeSurfer
+      (https://surfer.nmr.mgh.harvard.edu/fswiki/HistoAtlasSegmentation).
+
+  - key: josephs2026morse
+    type: article
+    title: 'MORSE: Multiple Orthogonal Reference Sensitivity Encoding'
+    authors:
+      - Josephs, Oliver †
+      - Dymerska, Barbara †
+      - Graedel, Nadine N.
+      - Balbastre, Yael
+      - Corbin, Nadege
+      - Callaghan, Martina F.
+    venue: MAGMA
+    journal: Magnetic Resonance Materials in Physics, Biology and Medicine
+    year: 2026
+    doi: 10.1007/s10334-026-01387-y
+    arxiv: '2510.09098'
+    url: https://doi.org/10.1007/s10334-026-01387-y
+    links:
+      pdf: https://link.springer.com/content/pdf/10.1007/s10334-026-01387-y.pdf
+      code: https://github.com/fil-physics/gadgetron-matlab
+      data: https://zenodo.org/records/13737462
+    abstract: |
+      Parallel imaging is ubiquitous in MRI, enabling diverse applications such as
+      ultra-high-resolution functional and quantitative imaging with greater
+      temporal resolution or reduced scan times respectively. Successful unfolding
+      is contingent on robust and accurate estimation of the relative coil
+      sensitivities, which often involves computation times that preclude real-
+      time deployment. Here we present a computationally-efficient method of
+      robustly estimating coil sensitivities, and reconstructing under-sampled
+      images using a data-driven regularised SENSE formalism. Our MORSE scheme
+      estimates multiple sensitivities per voxel to address issues such as rapidly
+      varying sensitivities, chemical shift artefact, or insufficient fields of
+      view and provides a data-driven regularisation term for noise control.
+      Exemplar structural and functional image reconstructions at 3T and 7T are
+      presented and compared with a vendor-provided GRAPPA reconstruction as well
+      as state-of-the-art ESPIRiT and LORAKS algorithms. MORSE consistently
+      produced high-quality, artefact-free images with reconstruction times
+      feasible for real-time deployment. It is flexible and robust, and made
+      available to the community in open-source as a library of functions within
+      the vendor-agnostic Gadgetron image reconstruction framework.
+
+  - key: raynaud2025isme
+    type: article
+    title: ISME—incoherent sampling of multi-echo data to minimize cardiac-induced noise in R2* brain maps of and magnetic susceptibility
+    authors:
+      - Raynaud, Quentin †
+      - Oliveira, Rita †
+      - Corbin, Nadège
+      - Balbastre, Yaël
+      - van Heeswijk, Ruud B.
+      - Lutti, Antoine
+    venue: MRM
+    journal: Magnetic Resonance in Medicine
+    year: 2025
+    doi: 10.1002/mrm.70087
+    biorxiv: 10.1101/2025.02.05.636576
+    url: https://onlinelibrary.wiley.com/doi/10.1002/mrm.70087
+    links:
+      pdf: https://www.biorxiv.org/content/10.1101/2025.02.05.636576v1.full.pdf
+      code: https://zenodo.org/records/14808609
+      data: https://zenodo.org/records/14808609
+    abstract: |
+      Purpose: Brain maps of the MRI parameters R2* and magnetic susceptibility
+      (χ) enable the investigation of microscopic tissue changes associated with
+      brain disease in patient populations. However, maps of R2* and χ are
+      computed from gradient-echo data acquired at multiple echo times and are
+      affected by cardiac-induced physiological noise. In this study, we introduce
+      ISME – a sampling strategy that minimizes the level of cardiac-induced noise
+      in brain maps of R2* and χ. Methods: Cardiac-induced noise causes
+      exponential-like effects on the decay of the signal magnitude that vary
+      across the cardiac cycle, increasing the variability of R2* and χ estimates.
+      ISME uses phase-encoding gradients to shift the k-space frequency of the
+      acquired data between consecutive readouts of a multi-echo train. As a
+      result, the multi-echo data at a given k-space index is acquired at
+      different phases of the cardiac cycle. We compare the variability of R2* and
+      χ maps acquired with ISME and with standard multi-echo trajectories in N=10
+      healthy volunteers. We also investigate the effect of both sampling
+      strategies on the spatial aliasing of pulsating MR signals in R2* and χ maps
+      and propose a weighted-least square (NWLS) approach for the estimation of
+      R2* that accounts for the increase in cardiac-induced noise with echo time.
+      Results: Compared to standard multi-echo trajectories, ISME reduces the
+      variability of R2* and χ across repetitions by 25/26/21 Conclusion: ISME
+      allows the mitigation of cardiac-induced noise in brain maps of R2* and χ,
+      improving reproducibility.
+
+  - key: bintsi2025fully
+    type: inproceedings
+    title: Fully Automated Segmentation of Fiber Bundles in Anatomic Tracing Data
+    authors:
+      - Bintsi, Kyriaki-Margarita
+      - Balbastre, Yaël
+      - Wu, Jingjing
+      - Lehman, Julia F.
+      - Haber, Suzanne N.
+      - Yendiki, Anastasia
+    venue: CDMRI @ MICCAI
+    booktitle: Computational Diffusion MRI (CDMRI @ MICCAI 2025)
+    year: 2025
+    doi: 10.1007/978-3-032-12837-9_8
+    arxiv: '2508.12942'
+    url: https://doi.org/10.1007/978-3-032-12837-9_8
+    links:
+      pdf: https://arxiv.org/pdf/2508.12942
+      code: https://github.com/lincbrain/fiber-bundle-segmentation
+    highlights:
+      - text: Oral presentation
+    abstract: |
+      Anatomic tracer studies are critical for validating and improving diffusion
+      MRI (dMRI) tractography. However, large-scale analysis of data from such
+      studies is hampered by the labor-intensive process of annotating fiber
+      bundles manually on histological slides. Existing automated methods often
+      miss sparse bundles or require complex post-processing across consecutive
+      sections, limiting their flexibility and generalizability. We present a
+      streamlined, fully automated framework for fiber bundle segmentation in
+      macaque tracer data, based on a U-Net architecture with large patch sizes,
+      foreground aware sampling, and semisupervised pre-training. Our approach
+      eliminates common errors such as mislabeling terminals as bundles, improves
+      detection of sparse bundles by over 20% and reduces the False Discovery Rate
+      (FDR) by 40% compared to the state-of-the-art, all while enabling analysis
+      of standalone slices. This new framework will facilitate the automated
+      analysis of anatomic tracing data at a large scale, generating more ground-
+      truth data that can be used to validate and optimize dMRI tractography
+      methods.
+
+  - key: hu2025learn2synth
+    type: inproceedings
+    title: 'Learn2Synth: Learning Optimal Data Synthesis Using Hypergradients for Brain Image Segmentation'
+    authors:
+      - Hu, Xiaoling
+      - Zeng, Xiangrui
+      - Puonti, Oula
+      - Iglesias, Juan Eugenio
+      - Fischl, Bruce ‡
+      - Balbastre, Yael ‡
+    venue: ICCV
+    booktitle: IEEE/CVF International Conference on Computer Vision (ICCV)
+    year: 2025
+    doi: 10.48550/arXiv.2411.16719
+    arxiv: '2411.16719'
+    url: https://arxiv.org/abs/2411.16719
+    links:
+      pdf: https://arxiv.org/pdf/2411.16719.pdf
+      code: https://github.com/HuXiaoling/Learn2Synth
+    selected: true
+    abstract: |
+      Domain randomization through synthesis is a powerful strategy to train
+      networks that are unbiased with respect to the domain of the input images.
+      Randomization allows networks to see a virtually infinite range of
+      intensities and artifacts during training, thereby minimizing overfitting to
+      appearance and maximizing generalization to unseen data. While powerful,
+      this approach relies on the accurate tuning of a large set of hyper-
+      parameters governing the probabilistic distribution of the synthesized
+      images. Instead of manually tuning these parameters, we introduce
+      Learn2Synth, a novel procedure in which synthesis parameters are learned
+      using a small set of real labeled data. Unlike methods that impose
+      constraints to align synthetic data with real data (e.g., contrastive or
+      adversarial techniques), which risk misaligning the image and its label map,
+      we tune an augmentation engine such that a segmentation network trained on
+      synthetic data has optimal accuracy when applied to real data. This approach
+      allows the training procedure to benefit from real labeled examples, without
+      ever using these real examples to train the segmentation network, which
+      avoids biasing the network towards the properties of the training set.
+      Specifically, we develop both parametric and nonparametric strategies to
+      augment the synthetic images, enhancing the segmentation network's
+      performance. Experimental results on both synthetic and real-world datasets
+      demonstrate the effectiveness of this learning strategy.
+
+  - key: wang2025schwarz
+    type: inproceedings
+    title: 'Schwarz–Schur Involution: Lightspeed Differentiable Sparse Linear Solvers'
+    authors:
+      - Wang, Yu
+      - Abulnaga, S. Mazdak
+      - Balbastre, Yael
+      - Fischl, Bruce
+    venue: ICML
+    booktitle: International Conference on Machine Learning (ICML)
+    year: 2025
+    publisher: PMLR
+    url: https://proceedings.mlr.press/v267/wang25a.html
+    links:
+      pdf: https://raw.githubusercontent.com/mlresearch/v267/main/assets/wang25a/wang25a.pdf
+      code: https://github.com/wangyu9/Schwarz_Schur_Involution
+    abstract: |
+      Sparse linear solvers are fundamental to science and engineering, applied in
+      partial differential equations (PDEs), scientific computing, computer
+      vision, and beyond. Indirect solvers possess characteristics that make them
+      undesirable as stable differentiable modules; existing direct solvers,
+      though reliable, are too expensive to be adopted in neural architectures. We
+      substantially accelerate direct sparse solvers or generalized deconvolution
+      by up to 3 orders-of-magnitude faster, violating common assumptions that
+      direct solvers are too slow. We condense'' a sparse Laplacian matrix into a
+      dense tensor, a compact data structure that batch-wise stores the Dirichlet-
+      to-Neumann matrices, reducing the sparse solving to recursively merging
+      pairs of dense matrices that are much smaller. The batched small dense
+      systems are sliced and inverted in parallel to take advantage of dense GPU
+      BLAS kernels, highly optimized in the era of deep learning. Our method is
+      efficient, qualified as a strong zero-shot baseline for AI-based PDE solving
+      and a reliable differentiable module integrable into machine learning
+      pipelines.
+
+  - key: tierney2025spm
+    type: article
+    title: 'SPM 25: open source neuroimaging analysis software'
+    authors:
+      - Tierney, Tim M.
+      - Alexander, Nicholas A.
+      - Avila, Nicole Labra
+      - Balbastre, Yael
+      - Barnes, Gareth
+      - Bezsudnova, Yulia
+      - Brudfors, Mikael
+      - Eckstein, Korbinian
+      - Flandin, Guillaume
+      - Friston, Karl
+      - Jafarian, Amirhossein
+      - Kowalczyk, Olivia S.
+      - Litvak, Vladimir
+      - Medrano, Johan
+      - Mellor, Stephanie
+      - O'Neill, George
+      - Parr, Thomas
+      - Razi, Adeel
+      - Timms, Ryan
+      - Zeidman, Peter
+    venue: JOSS
+    journal: Journal of Open Source Software
+    year: 2025
+    doi: 10.21105/joss.08103
+    arxiv: '2501.12081'
+    url: https://joss.theoj.org/papers/10.21105/joss.08103
+    links:
+      pdf: https://www.theoj.org/joss-papers/joss.08103/10.21105.joss.08103.pdf
+      code: https://github.com/spm/spm
+    abstract: |
+      Statistical Parametric Mapping (SPM) is an integrated set of methods for
+      testing hypotheses about the brain's structure and function, using data from
+      imaging devices. These methods are implemented in an open source software
+      package, SPM, which has been in continuous development for more than 30
+      years by an international community of developers. This paper reports the
+      release of SPM 25.01, a major new version of the software that incorporates
+      novel analysis methods, optimisations of existing methods, as well as
+      improved practices for open science and software development.
+
+  - key: balbastre2025generalist
+    type: article
+    title: A generalist model for enhancing brain MRIs
+    authors:
+      - Balbastre, Yael
+      - Fischl, Bruce
+    venue: Nat. Biomed. Eng.
+    journal: Nature Biomedical Engineering
+    pages: 1-2
+    year: 2025
+    publisher: Nature Publishing Group
+    doi: 10.1038/s41551-024-01320-5
+    url: https://doi.org/10.1038/s41551-024-01320-5
+    links:
+      pdf: https://www.nature.com/articles/s41551-024-01320-5.pdf
+    highlights:
+      - text: News & Views
+    abstract: |
+      Training a model on fetal and paediatric magnetic resonance images with
+      synthesized artefacts enhances the model’s generalization across downstream
+      tasks and patient populations.
+
+  - key: casamitjana2025next
+    type: article
+    title: A probabilistic histological atlas of the human brain for MRI segmentation
+    authors:
+      - Casamitjana, Adrià
+      - Mancini, Matteo
+      - Robinson, Eleanor
+      - Peter, Loïc
+      - Annunziata, Roberto
+      - Althonayan, Juri
+      - Crampsie, Shauna
+      - Blackburn, Emily
+      - Billot, Benjamin
+      - Atzeni, Alessia
+      - Puonti, Oula
+      - Balbastre, Yaël
+      - Schmidt, Peter
+      - Hughes, James
+      - Augustinack, Jean C
+      - Edlow, Brian L
+      - Zöllei, Lilla
+      - Thomas, David L
+      - Kliemann, Dorit
+      - Bocchetta, Martina
+      - Strand, Catherine
+      - Holton, Janice L
+      - Jaunmuktane, Zane
+      - Iglesias, Juan Eugenio
+    venue: Nature
+    journal: Nature
+    volume: 648
+    pages: 678-685
+    year: 2025
+    publisher: Springer Nature
+    doi: 10.1038/s41586-025-09708-2
+    biorxiv: 10.1101/2024.02.05.579016
+    url: https://www.nature.com/articles/s41586-025-09708-2
+    links:
+      pdf: https://www.nature.com/articles/s41586-025-09708-2.pdf
+      code: https://github.com/acasamitjana/ERC_reconstruction
+      data: https://doi.org/10.5522/04/24243835
+    highlights:
+      - text: Online viewer
+        url: https://github-pages.ucl.ac.uk/NextBrain/#/home
+      - text: 🪧 PR UCL
+        url: https://www.ucl.ac.uk/news/2025/nov/new-brain-atlas-offers-unprecedented-detail-mri-scans
+      - text: 🗞 Financial Times
+        url: https://www.ft.com/content/c370aca1-d00f-447a-9679-b4275ba40688
+    abstract: |
+      Magnetic resonance imaging (MRI) is the standard tool to image the human
+      brain in vivo. In this domain, digital brain atlases are essential for
+      subject-specific segmentation of anatomical regions of interest (ROIs) and
+      spatial comparison of neuroanatomy from different subjects in a common
+      coordinate frame. High-resolution, digital atlases derived from histology
+      (e.g., Allen atlas [3], BigBrain [4], Julich [5]), are currently the state
+      of the art and provide exquisite 3D cytoarchitectural maps, but lack
+      probabilistic labels throughout the whole brain. Here we present NextBrain,
+      a next-generation probabilistic atlas of human brain anatomy built from
+      serial 3D histology and corresponding highly granular delineations of five
+      whole brain hemispheres. We developed AI techniques to align and reconstruct
+      10,000 histological sections into coherent 3D volumes, as well as to semi-
+      automatically trace the boundaries of 333 distinct anatomical ROIs on all
+      these sections. Comprehensive delineation on multiple cases enabled us to
+      build an atlas with probabilistic labels throughout the whole brain.
+      Further, we created a companion Bayesian tool for automated segmentation of
+      the 333 ROIs in any in vivo or ex vivo brain MRI scan using the NextBrain
+      atlas. We showcase two applications of the atlas: automated segmentation of
+      ultra-high-resolution ex vivo MRI and volumetric analysis of brain ageing
+      based on 4,000 publicly available in vivo MRI scans. We publicly release the
+      raw and aligned data (including an online visualisation tool), probabilistic
+      atlas, and segmentation tool. By enabling researchers worldwide to analyse
+      brain MRI scans at a superior level of granularity without manual effort or
+      highly specific neuroanatomical knowledge, NextBrain will accelerate our
+      quest to understand the human brain in health and disease.
+
+  - key: gopinath2024synthetic
+    type: article
+    title: Synthetic data in generalizable, learning-based neuroimaging
+    authors:
+      - Gopinath, Karthik †
+      - Hoopes, Andrew †
+      - Alexander, Daniel C.
+      - Arnold, Steven E.
+      - Balbastre, Yael
+      - Billot, Benjamin
+      - Casamitjana, Adrià
+      - Cheng, You
+      - Chua, Russ Yue Zhi
+      - Edlow, Brian L.
+      - Fischl, Bruce
+      - Gazula, Harshvardhan
+      - Hoffmann, Malte
+      - Keene, C. Dirk
+      - Kim, Seunghoi
+      - Kimberly, W. Taylor
+      - Laguna, Sonia
+      - Larson, Kathleen E.
+      - Van Leemput, Koen
+      - Puonti, Oula
+      - Rodrigues, Livia M.
+      - Rosen, Matthew S.
+      - Tregidgo, Henry F. J.
+      - Varadarajan, Divya
+      - Young, Sean I.
+      - Dalca, Adrian V. ‡
+      - Iglesias, Juan Eugenio ‡
+    venue: Imag. Neurosci.
+    journal: Imaging Neuroscience
+    volume: 2
+    pages: 1-22
+    year: 2024
+    month: 11
+    doi: 10.1162/imag_a_00337
+    url: https://doi.org/10.1162/imag_a_00337
+    links:
+      html: https://direct.mit.edu/imag/article/doi/10.1162/imag_a_00337/124867
+      pdf: https://direct.mit.edu/imag/article-pdf/doi/10.1162/imag_a_00337/2480018/imag_a_00337.pdf
+    abstract: |
+      Synthetic data have emerged as an attractive option for developing machine-
+      learning methods in human neuroimaging, particularly in magnetic resonance
+      imaging (MRI)—a modality where image contrast depends enormously on
+      acquisition hardware and parameters. This retrospective paper reviews a
+      family of recently proposed methods, based on synthetic data, for
+      generalizable machine learning in brain MRI analysis. Central to this
+      framework is the concept of domain randomization, which involves training
+      neural networks on a vastly diverse array of synthetically generated images
+      with random contrast properties. This technique has enabled robust,
+      adaptable models that are capable of handling diverse MRI contrasts,
+      resolutions, and pathologies, while working out-of-the-box, without
+      retraining. We have successfully applied this method to tasks such as whole-
+      brain segmentation (SynthSeg), skull-stripping (SynthStrip), registration
+      (SynthMorph, EasyReg), super-resolution, and MR contrast transfer (SynthSR).
+      Beyond these applications, the paper discusses other possible use cases and
+      future work in our methodology. Neural networks trained with synthetic data
+      enable the analysis of clinical MRI, including large retrospective datasets,
+      while greatly alleviating (and sometimes eliminating) the need for
+      substantial labeled datasets, and offer enormous potential as robust tools
+      to address various research goals.
+
+  - key: zeng2024segmentation
+    type: article
+    title: Segmentation of supragranular and infragranular layers in ultra-high resolution 7T ex vivo MRI of the human cerebral cortex
+    authors:
+      - Zeng, Xiangrui
+      - Puonti, Oula
+      - Sayeed, Areej
+      - Herisse, Rogeny
+      - Mora, Jocelyn
+      - Evancic, Kathryn
+      - Varadarajan, Divya
+      - Balbastre, Yael
+      - Costantini, Irene
+      - Scardigli, Marina
+      - Ramazzotti, Josephine
+      - DiMeo, Danila
+      - Mazzamuto, Giacomo
+      - Pesce, Luca
+      - Brady, Niamh
+      - Cheli, Franco
+      - Pavone, Francesco Saverio
+      - Hof, Patrick R.
+      - Frost, Robert
+      - Augustinack, Jean
+      - van der Kouwe, André
+      - Iglesias, Juan Eugenio
+      - Fischl, Bruce
+    venue: Cereb. Cortex
+    journal: Cerebral Cortex
+    volume: 34
+    number: 9
+    pages: bhae362
+    year: 2024
+    publisher: Oxford University Press
+    doi: 10.1093/cercor/bhae362
+    biorxiv: 10.1101/2023.12.06.570416
+    url: https://academic.oup.com/cercor/article/34/9/bhae362/7755370
+    links:
+      html: https://www.biorxiv.org/content/10.1101/2023.12.06.570416v1.full
+      pdf: https://www.biorxiv.org/content/biorxiv/early/2023/12/08/2023.12.06.570416.full.pdf
+    abstract: |
+      Accurate labeling of specific layers in the human cerebral cortex is crucial
+      for advancing our understanding of neurodevelopmental and neurodegenerative
+      disorders. Building on recent advancements in ultra-high-resolution ex vivo
+      MRI, we present a novel semi-supervised segmentation model capable of
+      identifying supragranular and infragranular layers in ex vivo MRI with
+      unprecedented precision. On a dataset consisting of 17 whole-hemisphere ex
+      vivo scans at 120 $mu$m, we propose a Multi-resolution U-Nets framework that
+      integrates global and local structural information, achieving reliable
+      segmentation maps of the entire hemisphere, with Dice scores over 0.8 for
+      supra- and infragranular layers. This enables surface modeling, atlas
+      construction, anomaly detection in disease states, and cross-modality
+      validation while also paving the way for finer layer segmentation. Our
+      approach offers a powerful tool for comprehensive neuroanatomical
+      investigations and holds promise for advancing our mechanistic understanding
+      of progression of neurodegenerative diseases.
+
+  - key: chollet2024neurovascular
+    type: article
+    title: Neurovascular Segmentation in sOCT with Deep Learning and Synthetic Training Data
+    authors:
+      - Chollet, Etienne †
+      - Balbastre, Yaël †
+      - Mauri, Chiara
+      - Magnain, Caroline
+      - Fischl, Bruce ‡
+      - Wang, Hui ‡
+    venue: arXiv
+    journal: arXiv
+    year: 2024
+    doi: 10.48550/arXiv.2407.01419
+    arxiv: '2407.01419'
+    url: https://arxiv.org/abs/2407.01419
+    links:
+      pdf: https://arxiv.org/pdf/2407.01419.pdf
+      code: https://github.com/EtienneChollet/oct_vesselseg
+      data: https://dandiarchive.org/dandiset/000722
+    highlights:
+      - text: Online viewer
+        url: https://neuroglancer-demo.appspot.com/#!%7B%22dimensions%22:%7B%22z%22:%5B0.000019999999552965164%2C%22m%22%5D%2C%22y%22:%5B0.000019999999552965164%2C%22m%22%5D%2C%22x%22:%5B0.000019999999552965164%2C%22m%22%5D%7D%2C%22position%22:%5B206.36463928222656%2C735%2C767%5D%2C%22crossSectionScale%22:1.8694431659994932%2C%22projectionScale%22:2048%2C%22layers%22:%5B%7B%22type%22:%22image%22%2C%22source%22:%22zarr://https://dandiarchive.s3.amazonaws.com/zarr/acffe53b-4849-4cc2-a01d-06e424896745%22%2C%22tab%22:%22rendering%22%2C%22shaderControls%22:%7B%22normalized%22:%7B%22range%22:%5B0%2C0.02%5D%7D%7D%2C%22name%22:%22image%22%7D%2C%7B%22type%22:%22segmentation%22%2C%22source%22:%22zarr://https://dandiarchive.s3.amazonaws.com/zarr/89663cb1-1526-49fa-b7ec-5de02f9e3adb/%22%2C%22tab%22:%22rendering%22%2C%22selectedAlpha%22:0.22%2C%22segments%22:%5B%5D%2C%22segmentDefaultColor%22:%22#00ffee%22%2C%22name%22:%22mask%22%7D%2C%7B%22type%22:%22segmentation%22%2C%22source%22:%22zarr://https://dandiarchive.s3.amazonaws.com/zarr/c7913931-1ff7-4fe8-a86d-92b31947cb31/%22%2C%22tab%22:%22rendering%22%2C%22selectedAlpha%22:1%2C%22segments%22:%5B%5D%2C%22segmentDefaultColor%22:%22#00f900%22%2C%22name%22:%22prediction%20%28maximum%20likelihood%29%22%7D%2C%7B%22type%22:%22image%22%2C%22source%22:%22zarr://https://dandiarchive.s3.amazonaws.com/zarr/e324c757-31b3-4ec6-a7e6-25f133420632/%22%2C%22tab%22:%22rendering%22%2C%22opacity%22:1%2C%22shader%22:%22#uicontrol%20invlerp%20normalized%5Cnvoid%20main%28%29%20%7B%5Cn%20%20vec4%20color%3B%5Cn%20%20color.r%20=%20normalized%28%29%3B%5Cn%20%20color.g%20=%200.0%3B%5Cn%20%20color.b%20=%200.0%3B%5Cn%20%20color.a%20=%20normalized%28%29%3B%5Cn%20%20emitRGBA%28color%29%3B%5Cn%7D%5Cn%22%2C%22name%22:%22prediction%20%28probability%29%22%2C%22visible%22:false%7D%5D%2C%22selectedLayer%22:%7B%22visible%22:true%2C%22layer%22:%22prediction%20%28probability%29%22%7D%2C%22layout%22:%224panel%22%2C%22layerListPanel%22:%7B%22visible%22:true%7D%7D
+    abstract: |
+      Microvascular anatomy is known to be involved in various neurological
+      disorders. However, understanding these disorders is hindered by the lack of
+      imaging modalities capable of capturing the comprehensive three-dimensional
+      vascular network structure at microscopic resolution. With a lateral
+      resolution of <=20 µm and ability to reconstruct large tissue blocks up to
+      tens of cubic centimeters, serial-section optical coherence tomography
+      (sOCT) is well suited for this task. This method uses intrinsic optical
+      properties to visualize the vessels and therefore does not possess a
+      specific contrast, which complicates the extraction of accurate vascular
+      models. The performance of traditional vessel segmentation methods is
+      heavily degraded in the presence of substantial noise and imaging artifacts
+      and is sensitive to domain shifts, while convolutional neural networks
+      (CNNs) require extensive labeled data and are also sensitive the precise
+      intensity characteristics of the data that they are trained on. Building on
+      the emerging field of synthesis-based training, this study demonstrates a
+      synthesis engine for neurovascular segmentation in sOCT images.
+      Characterized by minimal priors and high variance sampling, our highly
+      generalizable method tested on five distinct sOCT acquisitions eliminates
+      the need for manual annotations while attaining human-level precision. Our
+      approach comprises two phases: label synthesis and label-to-image
+      transformation. We demonstrate the efficacy of the former by comparing it to
+      several more realistic sets of training labels, and the latter by an
+      ablation study of synthetic noise and artifact models.
+
+  - key: chollet2024label
+    type: inproceedings
+    title: A Label-Free and Data-Free Training Strategy for Vasculature Segmentation in serial sectioning OCT Data
+    authors:
+      - Chollet, Etienne
+      - Balbastre, Yaël
+      - Magnain, Caroline
+      - Fischl, Bruce
+      - Wang, Hui
+    venue: MIDL
+    booktitle: Medical Imaging with Deep Learning (MIDL 2024), short paper track
+    year: 2024
+    doi: 10.48550/arXiv.2405.13757
+    arxiv: '2405.13757'
+    url: https://arxiv.org/abs/2405.13757
+    links:
+      pdf: https://arxiv.org/abs/2405.13757.pdf
+    abstract: |
+      Serial sectioning Optical Coherence Tomography (sOCT) is a high-throughput,
+      label free microscopic imaging technique that is becoming increasingly
+      popular to study post-mortem neurovasculature. Quantitative analysis of the
+      vasculature requires highly accurate segmentation; however, sOCT has low
+      signal-to-noise-ratio and displays a wide range of contrasts and artifacts
+      that depend on acquisition parameters. Furthermore, labeled data is scarce
+      and extremely time consuming to generate. Here, we leverage synthetic
+      datasets of vessels to train a deep learning segmentation model. We
+      construct the vessels with semi-realistic splines that simulate the vascular
+      geometry and compare our model with realistic vascular labels generated by
+      constrained constructive optimization. Both approaches yield similar Dice
+      scores, although with very different false positive and false negative
+      rates. This method addresses the complexity inherent in OCT images and paves
+      the way for more accurate and efficient analysis of neurovascular
+      structures.
+
+  - key: gazula2024machine
+    type: article
+    title: Machine learning of dissection photographs and surface scanning for quantitative 3D neuropathology
+    authors:
+      - Gazula, Harshvardhan
+      - Tregidgo, Henry F. J.
+      - Billot, Benjamin
+      - Balbastre, Yael
+      - William-Ramirez, Jonathan
+      - Herisse, Rogeny
+      - Deden-Binder, Lucas J
+      - Casamitjana, Adrià
+      - Melief, Erica J.
+      - Latimer, Caitlin S.
+      - Kilgore, Mitchell D.
+      - Montine, Mark
+      - Robinson, Eleanor
+      - Blackburn, Emily
+      - Marshall, Michael S.
+      - Connors, Theresa R.
+      - Oakley, Derek H.
+      - Frosch, Matthew P.
+      - Young, Sean I.
+      - Van Leemput, Koen
+      - Dalca, Adrian V.
+      - Fischl, Bruce
+      - Mac Donald, Christine L.
+      - Keene, C. Dirk
+      - Hyman, Bradley T.
+      - Iglesias, Juan Eugenio
+    venue: eLife
+    journal: eLife
+    volume: 12
+    pages: RP91398
+    year: 2024
+    publisher: eLife Sciences Publications Limited
+    doi: 10.7554/eLife.91398.4
+    biorxiv: 10.1101/2023.06.08.544050
+    url: https://elifesciences.org/articles/91398
+    links:
+      pdf: https://www.biorxiv.org/content/10.1101/2023.06.08.544050v3.full.pdf
+      code: https://github.com/MGH-LEMoN/photo-reconstruction
+    abstract: |
+      We present open-source tools for 3D analysis of photographs of dissected
+      slices of human brains, which are routinely acquired in brain banks but
+      seldom used for quantitative analysis. Our tools can: (i) 3D reconstruct a
+      volume from the photographs and, optionally, a surface scan; and (ii)
+      produce a high-resolution 3D segmentation into 11 brain regions per
+      hemisphere (22 in total), independently of the slice thickness. Our tools
+      can be used as a substitute for ex vivo magnetic resonance imaging (MRI),
+      which requires access to an MRI scanner, ex vivo scanning expertise, and
+      considerable financial resources. We tested our tools on synthetic and real
+      data from two NIH Alzheimer’s Disease Research Centers. The results show
+      that our methodology yields accurate 3D reconstructions, segmentations, and
+      volumetric measurements that are highly correlated to those from MRI. Our
+      method also detects expected differences between post mortem confirmed
+      Alzheimer’s disease cases and controls. The tools are available in our
+      widespread neuroimaging suite “FreeSurfer”
+      (https://surfer.nmr.mgh.harvard.edu/fswiki/PhotoTools).
+
+  - key: young2024fully
+    type: inproceedings
+    title: Fully Convolutional Slice-to-Volume Reconstruction for Single-Stack MRI
+    authors:
+      - Young, Sean I †
+      - Balbastre, Yaël †
+      - Fischl, Bruce
+      - Golland, Polina
+      - Iglesias, Juan Eugenio
+    venue: CVPR
+    booktitle: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)
+    pages: 11535-11545
+    year: 2024
+    doi: 10.48550/arXiv.2312.03102
+    arxiv: '2312.03102'
+    url: https://openaccess.thecvf.com/content/CVPR2024/html/Young_Fully_Convolutional_Slice-to-Volume_Reconstruction_for_Single-Stack_MRI_CVPR_2024_paper.html
+    links:
+      pdf: https://openaccess.thecvf.com/content/CVPR2024/papers/Young_Fully_Convolutional_Slice-to-Volume_Reconstruction_for_Single-Stack_MRI_CVPR_2024_paper.pdf
+      code: http://github.com/seannz/svr
+    selected: true
+    abstract: |
+      In magnetic resonance imaging (MRI), slice-to-volume reconstruction (SVR)
+      refers to computational reconstruction of an unknown 3D magnetic resonance
+      volume from stacks of 2D slices corrupted by motion. While promising,
+      current SVR methods require multiple slice stacks for accurate 3D
+      reconstruction, leading to long scans and limiting their use in time-
+      sensitive applications such as fetal fMRI. Here, we propose a SVR method
+      that overcomes the shortcomings of previous work and produces state-of-the-
+      art reconstructions in the presence of extreme inter-slice motion. Inspired
+      by the recent success of single-view depth estimation methods, we formulate
+      SVR as a single-stack motion estimation task and train a fully convolutional
+      network to predict a motion stack for a given slice stack, producing a 3D
+      reconstruction as a byproduct of the predicted motion. Extensive experiments
+      on the SVR of adult and fetal brains demonstrate that our fully
+      convolutional method is twice as accurate as previous SVR methods. Our code
+      is available at http://github.com/seannz/svr.
+
+  - key: french2024diffeomorphic
+    type: inproceedings
+    title: Diffeomorphic Multi-resolution Deep Learning Registration for Applications in Breast MRI
+    authors:
+      - French, Matthew G.
+      - Maso Talou, Gonzalo D.
+      - Babarenda Gamage, Thiranja P.
+      - Nash, Martyn P.
+      - Nielsen, Poul M. F.
+      - Doyle, Anthony J.
+      - Iglesias, Juan Eugenio
+      - Balbastre, Yaël
+      - Young, Sean I.
+    venue: CBM @ MICCAI
+    booktitle: Computational Biomechanics for Medicine (CBM @ MICCAI 2023)
+    editors:
+      - Wittek, Adam
+      - Kobielarz, Magdalena
+      - Babu, Anju R.
+      - Nash, Martyn P.
+      - Nielsen, Poul M. F.
+      - Miller, Karol
+    pages: 3-16
+    year: 2024
+    publisher: Springer Nature Switzerland
+    address: Cham
+    doi: 10.1007/978-3-031-64632-4_2
+    arxiv: '2309.13777'
+    url: https://link.springer.com/chapter/10.1007/978-3-031-64632-4_2
+    links:
+      pdf: https://arxiv.org/pdf/2309.13777.pdf
+    abstract: |
+      In breast surgical planning, accurate registration of MR images across
+      patient positions has the potential to improve the localisation of tumours
+      during breast cancer treatment. While learning-based registration methods
+      have recently become the state-of-the-art approach for most medical image
+      registration tasks, these methods have yet to make inroads into breast image
+      registration due to certain difficulties-the lack of rich texture
+      information in breast MR images and the need for the deformations to be
+      diffeomophic. In this work, we propose learning strategies for breast MR
+      image registration that are amenable to diffeomorphic constraints, together
+      with early experimental results from in-silico and in-vivo experiments. One
+      key contribution of this work is a registration network which produces
+      superior registration outcomes for breast images in addition to providing
+      diffeomorphic guarantees.
+
+  - key: costantini2023cellular
+    type: article
+    title: A cellular resolution atlas of Broca’s area
+    authors:
+      - Costantini, Irene †
+      - Morgan, Leah †
+      - Yang, Jiarui †
+      - Balbastre, Yael †
+      - Varadarajan, Divya †
+      - Pesce, Luca
+      - Scardigli, Marina
+      - Mazzamuto, Giacomo
+      - Gavryusev, Vladislav
+      - Castelli, Filippo Maria
+      - Roffilli, Matteo
+      - Silvestri, Ludovico
+      - Laffey, Jessie
+      - Raia, Sophia
+      - Varghese, Merina
+      - Wicinski, Bridget
+      - Chang, Shuaibin
+      - Chen, Ichun Anderson
+      - Wang, Hui
+      - Cordero, Devani
+      - Vera, Matthew
+      - Nolan, Jackson
+      - Nestor, Kimberly
+      - Mora, Jocelyn
+      - Iglesias, Juan Eugenio
+      - Pallares, Erendira Garcia
+      - Evancic, Kathryn
+      - Augustinack, Jean C.
+      - Fogarty, Morgan
+      - Dalca, Adrian V.
+      - Frosch, Matthew P.
+      - Magnain, Caroline
+      - Frost, Robert
+      - Kouwe, Andre van der
+      - Chen, Shih-Chi
+      - Boas, David A. ‡
+      - Pavone, Francesco Saverio ‡
+      - Fischl, Bruce ‡
+      - Hof, Patrick R. ‡
+    venue: Sci. Adv.
+    journal: Science Advances
+    volume: 9
+    number: 41
+    pages: eadg3844
+    year: 2023
+    publisher: American Association for the Advancement of Science
+    doi: 10.1126/sciadv.adg3844
+    biorxiv: 10.1101/2021.10.20.464979
+    url: https://www.science.org/doi/full/10.1126/sciadv.adg3844
+    links:
+      pdf: https://www.science.org/doi/pdf/10.1126/sciadv.adg3844
+      code: https://github.com/neuroscales/biccn-broca-I46
+      data: https://dandiarchive.org/#/dandiset/000026/
+    highlights:
+      - text: 🗞 Nature Italy
+        url: https://www.nature.com/articles/d43978-023-00159-9
+      - text: 🪧 PR MGH
+        url: https://www.massgeneral.org/news/press-release/researchers-develop-technology-to-tabulate-and-characterize-every-cell-in-the-human-brain
+      - text: 🪧 PR Mount Sinai
+        url: https://www.mountsinai.org/about/newsroom/2023/cellular-atlas-of-a-human-brain-language-area-is-constructed-by-a-team-of-international-scientists
+    selected: true
+    abstract: |
+      Brain cells are arranged in laminar, nuclear, or columnar structures,
+      spanning a range of scales. Here, we construct a reliable cell census in the
+      frontal lobe of human cerebral cortex at micrometer resolution in a magnetic
+      resonance imaging (MRI)–referenced system using innovative imaging and
+      analysis methodologies. MRI establishes a macroscopic reference coordinate
+      system of laminar and cytoarchitectural boundaries. Cell counting is
+      obtained with a digital stereological approach on the 3D reconstruction at
+      cellular resolution from a custom-made inverted confocal light-sheet
+      fluorescence microscope (LSFM). Mesoscale optical coherence tomography
+      enables the registration of the distorted histological cell typing obtained
+      with LSFM to the MRI-based atlas coordinate system. The outcome is an
+      integrated high-resolution cellular census of Broca’s area in a human
+      postmortem specimen, within a whole-brain reference space atlas.
+
+  - key: iglesias2023synthsr
+    type: article
+    title: 'SynthSR: A public AI tool to turn heterogeneous clinical brain scans into high-resolution T1-weighted images for 3D morphometry'
+    authors:
+      - Iglesias, Juan E
+      - Billot, Benjamin
+      - Balbastre, Yaël
+      - Magdamo, Colin
+      - Arnold, Steven E
+      - Das, Sudeshna
+      - Edlow, Brian L
+      - Alexander, Daniel C
+      - Golland, Polina
+      - Fischl, Bruce
+    venue: Sci. Adv.
+    journal: Science Advances
+    volume: 9
+    number: 5
+    pages: eadd3607
+    year: 2023
+    publisher: American Association for the Advancement of Science
+    doi: 10.1126/sciadv.add3607
+    url: https://www.science.org/doi/full/10.1126/sciadv.add3607
+    links:
+      pdf: https://www.science.org/doi/pdf/10.1126/sciadv.add3607
+      code: https://github.com/BBillot/SynthSR
+    abstract: |
+      Every year, millions of brain magnetic resonance imaging (MRI) scans are
+      acquired in hospitals across the world. These have the potential to
+      revolutionize our understanding of many neurological diseases, but their
+      morphometric analysis has not yet been possible due to their anisotropic
+      resolution. We present an artificial intelligence technique, “SynthSR,” that
+      takes clinical brain MRI scans with any MR contrast (T1, T2, etc.),
+      orientation (axial/coronal/sagittal), and resolution and turns them into
+      high-resolution T1 scans that are usable by virtually all existing human
+      neuroimaging tools. We present results on segmentation, registration, and
+      atlasing of >10,000 scans of controls and patients with brain tumors,
+      strokes, and Alzheimer’s disease. SynthSR yields morphometric results that
+      are very highly correlated with what one would have obtained with high-
+      resolution T1 scans. SynthSR allows sample sizes that have the potential to
+      overcome the power limitations of prospective research studies and shed new
+      light on the healthy and diseased human brain.
+
+  - key: hering2022learn2reg
+    type: article
+    title: 'Learn2Reg: comprehensive multi-task medical image registration challenge, dataset and evaluation in the era of deep learning'
+    authors:
+      - Hering, Alessa
+      - Hansen, Lasse
+      - Mok, Tony C. W.
+      - Chung, Albert C. S.
+      - Siebert, Hanna
+      - Häger, Stephanie
+      - Lange, Annkristin
+      - Kuckertz, Sven
+      - Heldmann, Stefan
+      - Shao, Wei
+      - Vesal, Sulaiman
+      - Rusu, Mirabela
+      - Sonn, Geoffrey
+      - Estienne, Théo
+      - Vakalopoulou, Maria
+      - Han, Luyi
+      - Huang, Yunzhi
+      - Yap, Pew-Thian
+      - Brudfors, Mikael
+      - Balbastre, Yaël
+      - Joutard, Samuel
+      - Modat, Marc
+      - Lifshitz, Gal
+      - Raviv, Dan
+      - Lv, Jinxin
+      - Li, Qiang
+      - Jaouen, Vincent
+      - Visvikis, Dimitris
+      - Fourcade, Constance
+      - Rubeaux, Mathieu
+      - Pan, Wentao
+      - Xu, Zhe
+      - Jian, Bailiang
+      - De Benetti, Francesca
+      - Wodzinski, Marek
+      - Gunnarsson, Niklas
+      - Sjölund, Jens
+      - Grzech, Daniel
+      - Qiu, Huaqi
+      - Li, Zeju
+      - Thorley, Alexander
+      - Duan, Jinming
+      - Großbröhmer, Christoph
+      - Hoopes, Andrew
+      - Reinertsen, Ingerid
+      - Xiao, Yiming
+      - Landman, Bennett
+      - Huo, Yuankai
+      - Murphy, Keelin
+      - Lessmann, Nikolas
+      - van Ginneken, Bram
+      - Dalca, Adrian V.
+      - Heinrich, Mattias P.
+    venue: IEEE TMI
+    journal: IEEE Transactions on Medical Imaging
+    volume: 42
+    number: 3
+    pages: 697-712
+    year: 2022
+    publisher: IEEE
+    doi: 10.1109/TMI.2022.3213983
+    arxiv: '2112.04489'
+    url: https://ieeexplore.ieee.org/abstract/document/9925717
+    links:
+      pdf: https://ieeexplore.ieee.org/iel7/42/4359023/09925717.pdf
+    abstract: |
+      Image registration is a fundamental medical image analysis task, and a wide
+      variety of approaches have been proposed. However, only a few studies have
+      comprehensively compared medical image registration approaches on a wide
+      range of clinically relevant tasks. This limits the development of
+      registration methods, the adoption of research advances into practice, and a
+      fair benchmark across competing approaches. The Learn2Reg challenge
+      addresses these limitations by providing a multi-task medical image
+      registration data set for comprehensive characterisation of deformable
+      registration algorithms. A continuous evaluation will be possible at
+      https://learn2reg.grand-challenge.org. Learn2Reg covers a wide range of
+      anatomies (brain, abdomen, and thorax), modalities (ultrasound, CT, MR),
+      availability of annotations, as well as intra- and inter-patient
+      registration evaluation. We established an easily accessible framework for
+      training and validation of 3D registration methods, which enabled the
+      compilation of results of over 65 individual method submissions from more
+      than 20 unique teams. We used a complementary set of metrics, including
+      robustness, accuracy, plausibility, and runtime, enabling unique insight
+      into the current state-of-the-art of medical image registration. This paper
+      describes datasets, tasks, evaluation methods and results of the challenge,
+      as well as results of further analysis of transferability to new datasets,
+      the importance of label supervision, and resulting bias. While no single
+      approach worked best across all tasks, many methodological aspects could be
+      identified that push the performance of medical image registration to new
+      state-of-the-art performance. Furthermore, we demystified the common belief
+      that conventional registration methods have to be much slower than deep-
+      learning-based methods.
+
+  - key: brudfors2022fitting
+    type: inproceedings
+    title: Fitting Segmentation Networks on Varying Image Resolutions Using Splatting
+    authors:
+      - Brudfors, Mikael
+      - Balbastre, Yaël
+      - Ashburner, John
+      - Rees, Geraint
+      - Nachev, Parashkev
+      - Ourselin, Sébastien
+      - Cardoso, M Jorge
+    venue: MIUA
+    booktitle: Annual Conference on Medical Image Understanding and Analysis
+    pages: 271-282
+    year: 2022
+    publisher: Springer
+    doi: 10.1007/978-3-031-12053-4_21
+    arxiv: '2206.06445'
+    url: https://link.springer.com/chapter/10.1007/978-3-031-12053-4_21
+    links:
+      pdf: https://arxiv.org/pdf/2206.06445
+      code: https://github.com/balbasty/nitorch
+    abstract: |
+      Data used in image segmentation are not always defined on the same grid.
+      This is particularly true for medical images, where the resolution, field-
+      of-view and orientation can differ across channels and subjects. Images and
+      labels are therefore commonly resampled onto the same grid, as a pre-
+      processing step. However, the resampling operation introduces partial volume
+      effects and blurring, thereby changing the effective resolution and reducing
+      the contrast between structures. In this paper we propose a splat layer,
+      which automatically handles resolution mismatches in the input data. This
+      layer pushes each image onto a mean space where the forward pass is
+      performed. As the splat operator is the adjoint to the resampling operator,
+      the mean-space prediction can be pulled back to the native label space,
+      where the loss function is computed. Thus, the need for explicit resolution
+      adjustment using interpolation is removed. We show on two publicly available
+      datasets, with simulated and real multi-modal magnetic resonance images,
+      that this model improves segmentation results compared to resampling as a
+      pre-processing step.
+
+  - key: young2022superwarp
+    type: inproceedings
+    title: 'SuperWarp: Supervised Learning and Warping on U-Net for Invariant Subvoxel-Precise Registration'
+    authors:
+      - Young, Sean I
+      - Balbastre, Yaël
+      - Dalca, Adrian V
+      - Wells, William M
+      - Iglesias, Juan Eugenio
+      - Fischl, Bruce
+    venue: WBIR
+    booktitle: International Workshop on Biomedical Image Registration
+    pages: 103-115
+    year: 2022
+    publisher: Springer
+    doi: 10.1007/978-3-031-11203-4_12
+    arxiv: '2205.07399'
+    url: https://link.springer.com/chapter/10.1007/978-3-031-11203-4_12
+    links:
+      pdf: https://arxiv.org/pdf/2205.07399.pdf
+    highlights:
+      - text: Oral presentation
+    abstract: |
+      In recent years, learning-based image registration methods have gradually
+      moved away from direct supervision with target warps to instead use self-
+      supervision, with excellent results in several registration benchmarks.
+      These approaches utilize a loss function that penalizes the intensity
+      differences between the fixed and moving images, along with a suitable
+      regularizer on the deformation. In this paper, we argue that the relative
+      failure of supervised registration approaches can in part be blamed on the
+      use of regular U-Nets, which are jointly tasked with feature extraction,
+      feature matching, and estimation of deformation. We introduce one simple but
+      crucial modification to the U-Net that disentangles feature extraction and
+      matching from deformation prediction, allowing the U-Net to warp the
+      features, across levels, as the deformation field is evolved. With this
+      modification, direct supervision using target warps begins to outperform
+      self-supervision approaches that require segmentations, presenting new
+      directions for registration when images do not have segmentations. We hope
+      that our findings in this preliminary workshop paper will re-ignite research
+      interest in supervised image registration techniques.
+
+  - key: balbastre2022correcting
+    type: article
+    title: Correcting inter-scan motion artifacts in quantitative R1 mapping at 7T
+    authors:
+      - Balbastre, Yaël
+      - Aghaeifar, Ali
+      - Corbin, Nadège
+      - Brudfors, Mikael
+      - Ashburner, John
+      - Callaghan, Martina F
+    venue: MRM
+    journal: Magnetic Resonance in Medicine
+    volume: 88
+    number: 1
+    pages: 280-291
+    year: 2022
+    publisher: Wiley
+    doi: 10.1002/mrm.29216
+    arxiv: '2108.10943'
+    url: https://onlinelibrary.wiley.com/doi/html/10.1002/mrm.29216
+    links:
+      pdf: https://onlinelibrary.wiley.com/doi/pdf/10.1002/mrm.29216
+      code: https://github.com/hMRI-group/hMRI-toolbox
+    highlights:
+      - text: 🌟 MRM highlights
+        url: https://blog.ismrm.org/2022/12/02/qa-with-yael-balbastre-and-martina-f-callaghan
+    selected: true
+    abstract: |
+      Purpose: Inter-scan motion is a substantial source of error in R1 estimation
+      methods based on multiple volumes, for example, variable flip angle (VFA),
+      and can be expected to increase at 7T where B1 fields are more
+      inhomogeneous. The established correction scheme does not translate to 7T
+      since it requires a body coil reference. Here we introduce two alternatives
+      that outperform the established method. Since they compute relative
+      sensitivities they do not require body coil images. Theory: The proposed
+      methods use coil-combined magnitude images to obtain the relative coil
+      sensitivities. The first method efficiently computes the relative
+      sensitivities via a simple ratio; the second by fitting a more sophisticated
+      generative model. Methods: R1 maps were computed using the VFA approach.
+      Multiple datasets were acquired at 3T and 7T, with and without motion
+      between the acquisition of the VFA volumes. R1 maps were constructed without
+      correction, with the proposed corrections, and (at 3T) with the previously
+      established correction scheme. The effect of the greater inhomogeneity in
+      the transmit field at 7T was also explored by acquiring B1+ maps at each
+      position. Results: At 3T, the proposed methods outperform the baseline
+      method. Inter-scan motion artifacts were also reduced at 7T. However, at 7T
+      reproducibility only converged on that of the no motion condition if
+      position-specific transmit field effects were also incorporated. Conclusion:
+      The proposed methods simplify inter-scan motion correction of R1 maps and
+      are applicable at both 3T and 7T, where a body coil is typically not
+      available. The open-source code for all methods is made publicly available.
+
+  - key: yang2022volumetric
+    type: article
+    title: Volumetric characterization of microvasculature in ex vivo human brain samples by serial sectioning optical coherence tomography
+    authors:
+      - Yang, Jiarui
+      - Chang, Shuaibin
+      - Chen, Ichun Anderson
+      - Kura, Sreekanth
+      - Rosen, Grace A.
+      - Saltiel, Nicole A.
+      - Huber, Bertrand R.
+      - Varadarajan, Divya
+      - Balbastre, Yael
+      - Magnain, Caroline
+      - Chen, Shih-chi
+      - Fischl, Bruce
+      - McKee, Ann C.
+      - Boas, David A.
+      - Wang, Hui
+    venue: IEEE TBE
+    journal: IEEE Transactions on Biomedical Engineering
+    volume: 69
+    number: 12
+    pages: 3645-3656
+    year: 2022
+    publisher: IEEE
+    doi: 10.1109/TBME.2022.3175072
+    url: https://ieeexplore.ieee.org/abstract/document/9774908/
+    links:
+      pdf: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9888394/pdf/nihms-1852765.pdf
+    abstract: |
+      Objective: Serial sectioning optical coherence tomography (OCT) enables
+      accurate volumetric reconstruction of several cubic centimeters of human
+      brain samples. We aimed to identify anatomical features of the ex vivo human
+      brain, such as intraparenchymal blood vessels and axonal fiber bundles, from
+      the OCT data in 3D, using intrinsic optical contrast. Methods: We developed
+      an automatic processing pipeline to enable characterization of the
+      intraparenchymal microvascular network in human brain samples. Results: We
+      demonstrated the automatic extraction of the vessels down to a 20 μm in
+      diameter using a filtering strategy followed by a graphing representation
+      and characterization of the geometrical properties of microvascular network
+      in 3D. We also showed the ability to extend this processing strategy to
+      extract axonal fiber bundles from the volumetric OCT image. Conclusion: This
+      method provides a viable tool for quantitative characterization of
+      volumetric microvascular network as well as the axonal bundle properties in
+      normal and pathological tissues of the ex vivo human brain.
+
+  - key: yan2022factorisation
+    type: article
+    title: Factorisation-based image labelling
+    authors:
+      - Yan, Yu
+      - Balbastre, Yaël
+      - Brudfors, Mikael
+      - Ashburner, John
+    venue: Front. Neurosci.
+    journal: Frontiers in Neuroscience
+    volume: 15
+    pages: '818604'
+    year: 2022
+    publisher: Frontiers
+    doi: 10.3389/fnins.2021.818604
+    arxiv: '2111.10326'
+    url: https://www.frontiersin.org/articles/10.3389/fnins.2021.818604/full
+    links:
+      pdf: https://www.frontiersin.org/articles/10.3389/fnins.2021.818604/pdf
+      code: https://github.com/WCHN/Label-Training
+    abstract: |
+      Segmentation of brain magnetic resonance images (MRI) into anatomical
+      regions is a useful task in neuroimaging. Manual annotation is time
+      consuming and expensive, so having a fully automated and general purpose
+      brain segmentation algorithm is highly desirable. To this end, we propose a
+      patched-based labell propagation approach based on a generative model with
+      latent variables. Once trained, our Factorisation-based Image Labelling
+      (FIL) model is able to label target images with a variety of image
+      contrasts. We compare the effectiveness of our proposed model against the
+      state-of-the-art using data from the MICCAI 2012 Grand Challenge and
+      Workshop on Multi-Atlas Labelling. As our approach is intended to be general
+      purpose, we also assess how well it can handle domain shift by labelling
+      images of the same subjects acquired with different MR contrasts.
+
+  - key: balbastre2021model
+    type: article
+    title: Model-based multi-parameter mapping
+    authors:
+      - Balbastre, Yaël
+      - Brudfors, Mikael
+      - Azzarito, Michela
+      - Lambert, Christian
+      - Callaghan, Martina F
+      - Ashburner, John
+    venue: MedIA
+    journal: Medical Image Analysis
+    volume: 73
+    pages: '102149'
+    year: 2021
+    publisher: Elsevier
+    doi: 10.1016/j.media.2021.102149
+    arxiv: '2102.01604'
+    url: https://www.sciencedirect.com/science/article/pii/S136184152100195X
+    links:
+      pdf: https://www.sciencedirect.com/science/article/pii/S136184152100195X/pdfft?md5=e4040a3a9fc2d2accc00ef7cccb3333e&pid=1-s2.0-S136184152100195X-main.pdf
+      code: https://github.com/balbasty/nitorch
+    highlights:
+      - text: 🌟 MICCAI-MedIA Best paper award
+        url: http://www.miccai.org/about-miccai/awards/medical-image-analysis-best-paper-award/
+    selected: true
+    abstract: |
+      Quantitative MR imaging is increasingly favoured for its richer information
+      content and standardised measures. However, computing quantitative parameter
+      maps, such as those encoding longitudinal relaxation rate (R1), apparent
+      transverse relaxation rate (R2*) or magnetisation-transfer saturation
+      (MTsat), involves inverting a highly non-linear function. Many methods for
+      deriving parameter maps assume perfect measurements and do not consider how
+      noise is propagated through the estimation procedure, resulting in
+      needlessly noisy maps. Instead, we propose a probabilistic generative
+      (forward) model of the entire dataset, which is formulated and inverted to
+      jointly recover (log) parameter maps with a well-defined probabilistic
+      interpretation (e.g., maximum likelihood or maximum a posteriori). The
+      second order optimisation we propose for model fitting achieves rapid and
+      stable convergence thanks to a novel approximate Hessian. We demonstrate the
+      utility of our flexible framework in the context of recovering more accurate
+      maps from data acquired using the popular multi-parameter mapping protocol.
+      We also show how to incorporate a joint total variation prior to further
+      decrease the noise in the maps, noting that the probabilistic formulation
+      allows the uncertainty on the recovered parameter maps to be estimated. Our
+      implementation uses a PyTorch backend and benefits from GPU acceleration. It
+      is available at https://github.com/balbasty/nitorch.
+
+  - key: brudfors2021mrf
+    type: inproceedings
+    title: An MRF-UNet product of experts for image segmentation
+    authors:
+      - Brudfors, Mikael
+      - Balbastre, Yaël
+      - Ashburner, John
+      - Rees, Geraint
+      - Nachev, Parashkev
+      - Ourselin, Sébastien
+      - Cardoso, M Jorge
+    venue: MIDL
+    booktitle: Medical Imaging with Deep Learning (MIDL 2021)
+    pages: 48-59
+    year: 2021
+    publisher: PMLR
+    arxiv: '2104.05495'
+    url: https://proceedings.mlr.press/v143/brudfors21a
+    links:
+      pdf: https://proceedings.mlr.press/v143/brudfors21a/brudfors21a.pdf
+      code: https://github.com/balbasty/nitorch
+    abstract: |
+      While convolutional neural networks (CNNs) trained by back-propagation have
+      seen unprecedented success at semantic segmentation tasks, they are known to
+      struggle on out-of-distribution data. Markov random fields (MRFs) on the
+      other hand, encode simpler distributions over labels that, although less
+      flexible than UNets, are less prone to over-fitting. In this paper, we
+      propose to fuse both strategies by computing the product of distributions of
+      a UNet and an MRF. As this product is intractable, we solve for an
+      approximate distribution using an iterative mean-field approach. The
+      resulting MRF-UNet is trained jointly by back-propagation. Compared to other
+      works using conditional random fields (CRFs), the MRF has no dependency on
+      the imaging data, which should allow for less over-fitting. We show on 3D
+      neuroimaging data that this novel network improves generalisation to out-of-
+      distribution samples. Furthermore, it allows the overall number of
+      parameters to be reduced while preserving high accuracy. These results
+      suggest that a classic MRF smoothness prior can allow for less over-fitting
+      when principally integrated into a CNN model. Our implementation is
+      available at https://github.com/balbasty/nitorch.
+
+  - key: iglesias2021joint
+    type: article
+    title: Joint super-resolution and synthesis of 1 mm isotropic MP-RAGE volumes from clinical MRI exams with scans of different orientation, resolution and contrast
+    authors:
+      - Iglesias, Juan Eugenio
+      - Billot, Benjamin
+      - Balbastre, Yaël
+      - Tabari, Azadeh
+      - Conklin, John
+      - González, R. Gilberto
+      - Alexander, Daniel C.
+      - Golland, Polina
+      - Edlow, Brian L.
+      - Fischl, Bruce
+    venue: NeuroImage
+    journal: NeuroImage
+    volume: 237
+    pages: '118206'
+    year: 2021
+    publisher: Elsevier
+    doi: 10.1016/j.neuroimage.2021.118206
+    arxiv: '2012.13340'
+    url: https://www.sciencedirect.com/science/article/pii/S1053811921004833
+    links:
+      pdf: https://www.sciencedirect.com/science/article/pii/S1053811921004833/pdfft?md5=e513287663c1f7a9086bc8f55704b412&pid=1-s2.0-S1053811921004833-main.pdf
+      code: https://github.com/BBillot/SynthSR
+    abstract: |
+      Most existing algorithms for automatic 3D morphometry of human brain MRI
+      scans are designed for data with near-isotropic voxels at approximately 1 mm
+      resolution, and frequently have contrast constraints as well-typically
+      requiring T1-weighted images (e.g., MP-RAGE scans). This limitation prevents
+      the analysis of millions of MRI scans acquired with large inter-slice
+      spacing in clinical settings every year. In turn, the inability to
+      quantitatively analyze these scans hinders the adoption of quantitative
+      neuro imaging in healthcare, and also precludes research studies that could
+      attain huge sample sizes and hence greatly improve our understanding of the
+      human brain. Recent advances in convolutional neural networks (CNNs) are
+      producing outstanding results in super-resolution and contrast synthesis of
+      MRI. However, these approaches are very sensitive to the specific
+      combination of contrast, resolution and orientation of the input images, and
+      thus do not generalize to diverse clinical acquisition protocols - even
+      within sites. In this article, we present SynthSR, a method to train a CNN
+      that receives one or more scans with spaced slices, acquired with different
+      contrast, resolution and orientation, and produces an isotropic scan of
+      canonical contrast (typically a 1 mm MP-RAGE). The presented method does not
+      require any preprocessing, beyond rigid coregistration of the input scans.
+      Crucially, SynthSR trains on synthetic input images generated from 3D
+      segmentations, and can thus be used to train CNNs for any combination of
+      contrasts, resolutions and orientations without high-resolution real images
+      of the input contrasts. We test the images generated with SynthSR in an
+      array of common downstream analyses, and show that they can be reliably used
+      for subcortical segmentation and volumetry, image registration (e.g., for
+      tensor-based morphometry), and, if some image quality requirements are met,
+      even cortical thickness morphometry. The source code is publicly available
+      at https://github.com/BBillot/SynthSR.
+
+  - key: azzarito2021simultaneous
+    type: article
+    title: Simultaneous voxel-wise analysis of brain and spinal cord morphometry and microstructure within the SPM framework
+    authors:
+      - Azzarito, Michela
+      - Kyathanahally, Sreenath P
+      - Balbastre, Yaël
+      - Seif, Maryam
+      - Blaiotta, Claudia
+      - Callaghan, Martina F
+      - Ashburner, John
+      - Freund, Patrick
+    venue: HBM
+    journal: Human Brain Mapping
+    volume: 42
+    number: 1
+    pages: 220-232
+    year: 2021
+    publisher: Wiley
+    doi: 10.1002/hbm.25218
+    url: https://onlinelibrary.wiley.com/doi/full/10.1002/hbm.25218
+    links:
+      pdf: https://onlinelibrary.wiley.com/doi/pdf/10.1002/hbm.25218
+    abstract: |
+      To validate a simultaneous analysis tool for the brain and cervical cord
+      embedded in the statistical parametric mapping (SPM) framework, we compared
+      trauma‐induced macro‐ and microstructural changes in spinal cord injury
+      (SCI) patients to controls. The findings were compared with results obtained
+      from existing processing tools that assess the brain and spinal cord
+      separately. A probabilistic brain‐spinal cord template (BSC) was generated
+      using a generative semi‐supervised modelling approach. The template was
+      incorporated into the pre‐processing pipeline of voxel‐based morphometry and
+      voxel‐based quantification analyses in SPM. This approach was validated on
+      T1‐weighted scans and multiparameter maps, by assessing trauma‐induced
+      changes in SCI patients relative to controls and comparing the findings with
+      the outcome from existing analytical tools. Consistency of the MRI measures
+      was assessed using intraclass correlation coefficients (ICC). The SPM
+      approach using the BSC template revealed trauma‐induced changes across the
+      sensorimotor system in the cord and brain in SCI patients. These changes
+      were confirmed with established approaches covering brain or cord,
+      separately. The ICC in the brain was high within regions of interest, such
+      as the sensorimotor cortices, corticospinal tracts and thalamus. The
+      simultaneous voxel‐wise analysis of brain and cervical spinal cord was
+      performed in a unique SPM‐based framework incorporating pre‐processing and
+      statistical analysis in the same environment. Validation based on a SCI
+      cohort demonstrated that the new processing approach based on the brain and
+      cord is comparable to available processing tools, while offering the
+      advantage of performing the analysis simultaneously across the neuraxis.
+
+  - key: van2020assessment
+    type: article
+    title: Assessment of simplified methods for quantification of [18F]-DPA-714 using 3D whole-brain TSPO immunohistochemistry in a non-human primate
+    authors:
+      - Camp, Nadja Van
+      - Balbastre, Yaël *
+      - Herard, Anne-Sophie *
+      - Lavisse, Sonia
+      - Tauber, Clovis
+      - Wimberley, Catriona
+      - Guillermier, Martine
+      - Berniard, Aurélie
+      - Gipchtein, Pauline
+      - Jan, Caroline
+      - Badin, Romina Aron
+      - Delzescaux, Thierry
+      - Hantraye, Philippe
+      - Bonvento, Gilles
+    venue: JCBFM
+    journal: Journal of Cerebral Blood Flow & Metabolism
+    volume: 40
+    number: 5
+    pages: 1103-1116
+    year: 2020
+    publisher: SAGE Publications
+    doi: 10.1177/0271678X19859034
+    url: https://journals.sagepub.com/doi/full/10.1177/0271678X19859034
+    links:
+      pdf: https://journals.sagepub.com/doi/pdf/10.1177/0271678X19859034
+    abstract: |
+      The 18 kDa translocator protein (TSPO) is the main molecular target to image
+      neuroinflammation by positron emission tomography (PET). However, TSPO-PET
+      quantification is complex and none of the kinetic modelling approaches has
+      been validated using a voxel-by-voxel comparison of TSPO-PET data with the
+      actual TSPO levels of expression. Here, we present a single case study of
+      binary classification of in vivo PET data to evaluate the statistical
+      performance of different TSPO-PET quantification methods. To that end, we
+      induced a localized and adjustable increase of TSPO levels in a non-human
+      primate brain through a viral-vector strategy. We then performed a voxel-
+      wise comparison of the different TSPO-PET quantification approaches
+      providing parametric [18F]-DPA-714 PET images, with co-registered in vitro
+      three-dimensional TSPO immunohistochemistry (3D-IHC) data. A data matrix was
+      extracted from each brain hemisphere, containing the TSPO-IHC and TSPO-PET
+      data for each voxel position. Each voxel was then classified as false or
+      true, positive or negative after comparison of the TSPO-PET measure to the
+      reference 3D-IHC method. Finally, receiver operating characteristic curves
+      (ROC) were calculated for each TSPO-PET quantification method. Our results
+      show that standard uptake value ratios using cerebellum as a reference
+      region (SUVCBL) has the most optimal ROC score amongst all non-invasive
+      approaches.
+
+  - key: le2020impairment
+    type: article
+    title: Impairment of glycolysis-derived l-serine production in astrocytes contributes to cognitive deficits in Alzheimer’s disease
+    authors:
+      - Douce, Juliette Le †
+      - Maugard, Marianne †
+      - Veran, Julien †
+      - Matos, Marco †
+      - Jégo, Pierrick *
+      - Vigneron, Pierre-Antoine *
+      - Faivre, Emilie *
+      - Toussay, Xavier
+      - Vandenberghe, Michel
+      - Balbastre, Yaël
+      - Piquet, Juliette
+      - Guiot, Elvire
+      - Tran, Nguyet Thuy
+      - Taverna, Myriam
+      - Marinesco, Stéphane
+      - Koyanagi, Ayumi
+      - Furuya, Shigeki
+      - Gaudin-Guérif, Mylène
+      - Goutal, Sébastien
+      - Ghettas, Aurélie
+      - Pruvost, Alain
+      - Bemelmans, Alexis-Pierre
+      - Gaillard, Marie-Claude
+      - Cambon, Karine
+      - Stimmer, Lev
+      - Sazdovitch, Véronique
+      - Duyckaerts, Charles
+      - Knott, Graham
+      - Hérard, Anne-Sophie
+      - Delzescaux, Thierry
+      - Hantraye, Philippe
+      - Brouillet, Emmanuel
+      - Cauli, Bruno
+      - Oliet, Stéphane H.R.
+      - Panatier, Aude ‡
+      - Bonvento, Gilles ‡
+    venue: Cell Metab.
+    journal: Cell Metabolism
+    volume: 31
+    number: 3
+    pages: 503-517
+    year: 2020
+    publisher: Elsevier
+    doi: 10.1016/j.cmet.2020.02.004
+    url: https://www.cell.com/cell-metabolism/fulltext/S1550-4131(20)30063-2
+    links:
+      pdf: https://www.cell.com/cell-metabolism/pdf/S1550-4131(20)30063-2.pdf
+    abstract: |
+      Alteration of brain aerobic glycolysis is often observed early in the course
+      of Alzheimer's disease (AD). Whether and how such metabolic dysregulation
+      contributes to both synaptic plasticity and behavioral deficits in AD is not
+      known. Here, we show that the astrocytic l-serine biosynthesis pathway,
+      which branches from glycolysis, is impaired in young AD mice and in AD
+      patients. l-serine is the precursor of d-serine, a co-agonist of synaptic
+      NMDA receptors (NMDARs) required for synaptic plasticity. Accordingly, AD
+      mice display a lower occupancy of the NMDAR co-agonist site as well as
+      synaptic and behavioral deficits. Similar deficits are observed following
+      inactivation of the l-serine synthetic pathway in hippocampal astrocytes,
+      supporting the key role of astrocytic l-serine. Supplementation with
+      l-serine in the diet prevents both synaptic and behavioral deficits in AD
+      mice. Our findings reveal that astrocytic glycolysis controls cognitive
+      functions and suggest oral l-serine as a ready-to-use therapy for AD.
+
+  - key: brudfors2020flexible
+    type: inproceedings
+    title: Flexible Bayesian modelling for nonlinear image registration
+    authors:
+      - Brudfors, Mikael †
+      - Balbastre, Yaël †
+      - Flandin, Guillaume
+      - Nachev, Parashkev
+      - Ashburner, John
+    venue: MICCAI
+    booktitle: Medical Image Computing and Computer Assisted Intervention (MICCAI 2020)
+    pages: 253-263
+    year: 2020
+    publisher: Springer
+    doi: 10.1007/978-3-030-59716-0_25
+    arxiv: '2006.02338'
+    url: https://link.springer.com/chapter/10.1007/978-3-030-59716-0_25
+    links:
+      pdf: https://arxiv.org/pdf/2006.02338
+      code: https://github.com/WTCN-computational-anatomy-group/mb
+    abstract: |
+      We describe a diffeomorphic registration algorithm that allows groups of
+      images to be accurately aligned to a common space, which we intend to
+      incorporate into the SPM software. The idea is to perform inference in a
+      probabilistic graphical model that accounts for variability in both shape
+      and appearance. The resulting framework is general and entirely
+      unsupervised. The model is evaluated at inter-subject registration of 3D
+      human brain scans. Here, the main modeling assumption is that individual
+      anatomies can be generated by deforming a latent 'average' brain. The method
+      is agnostic to imaging modality and can be applied with no prior processing.
+      We evaluate the algorithm using freely available, manually labelled
+      datasets. In this validation we achieve state-of-the-art results, within
+      reasonable runtimes, against previous state-of-the-art widely used, inter-
+      subject registration algorithms. On the unprocessed dataset, the increase in
+      overlap score is over 17%. These results demonstrate the benefits of using
+      informative computational anatomy frameworks for nonlinear registration.
+
+  - key: balbastre2020joint
+    type: inproceedings
+    title: Joint total variation ESTATICS for robust multi-parameter mapping
+    authors:
+      - Balbastre, Yaël
+      - Brudfors, Mikael
+      - Azzarito, Michela
+      - Lambert, Christian
+      - Callaghan, Martina F
+      - Ashburner, John
+    venue: MICCAI
+    booktitle: Medical Image Computing and Computer Assisted Intervention (MICCAI 2020)
+    pages: 53-63
+    year: 2020
+    publisher: Springer
+    doi: 10.1007/978-3-030-59713-9_6
+    arxiv: '2005.14247'
+    url: https://link.springer.com/chapter/10.1007/978-3-030-59713-9_6
+    links:
+      pdf: https://arxiv.org/pdf/2005.14247
+      code: https://github.com/balbasty/physics-toolbox
+    highlights:
+      - text: Early accept
+    abstract: |
+      Quantitative magnetic resonance imaging (qMRI) derives tissue-specific
+      parameters – such as the apparent transverse relaxation rate R2*, the
+      longitudinal relaxation rate R1 and the magnetisation transfer saturation –
+      that can be compared across sites and scanners and carry important
+      information about the underlying microstructure. The multi-parameter mapping
+      (MPM) protocol takes advantage of multi-echo acquisitions with variable flip
+      angles to extract these parameters in a clinically acceptable scan time. In
+      this context, ESTATICS performs a joint loglinear fit of multiple echo
+      series to extract R2* and multiple extrapolated intercepts, thereby
+      improving robustness to motion and decreasing the variance of the
+      estimators. In this paper, we extend this model in two ways: (1) by
+      introducing a joint total variation (JTV) prior on the intercepts and decay,
+      and (2) by deriving a nonlinear maximum a posteriori estimate. We evaluated
+      the proposed algorithm by predicting left-out echoes in a rich single-
+      subject dataset. In this validation, we outperformed other state-of-the-art
+      methods and additionally showed that the proposed approach greatly reduces
+      the variance of the estimated maps, without introducing bias.
+
+  - key: brudfors2020groupwise
+    type: inproceedings
+    title: Groupwise Multimodal Image Registration using Joint Total Variation
+    authors:
+      - Brudfors, Mikael
+      - Balbastre, Yaël
+      - Ashburner, John
+    venue: MIUA
+    booktitle: Medical Image Understanding and Analysis (MIUA 2020)
+    pages: 184-194
+    year: 2020
+    publisher: Springer
+    doi: 10.1007/978-3-030-52791-4_15
+    arxiv: '2005.02933'
+    url: https://link.springer.com/chapter/10.1007/978-3-030-52791-4_15
+    links:
+      pdf: https://arxiv.org/pdf/2005.02933
+      code: https://github.com/brudfors/coregistration-njtv
+    abstract: |
+      In medical imaging it is common practice to acquire a wide range of
+      modalities (MRI, CT, PET, etc.), to highlight different structures or
+      pathologies. As patient movement between scans or scanning session is
+      unavoidable, registration is often an essential step before any subsequent
+      image analysis. In this paper, we introduce a cost function based on joint
+      total variation for such multimodal image registration. This cost function
+      has the advantage of enabling principled, groupwise alignment of multiple
+      images, whilst being insensitive to strong intensity non-uniformities. We
+      evaluate our algorithm on rigidly aligning both simulated and real 3D brain
+      scans. This validation shows robustness to strong intensity non-uniformities
+      and low registration errors for CT/PET to MRI alignment. Our implementation
+      is publicly available at https://github.com/brudfors/coregistration-njtv.
+
+  - key: you2019automated
+    type: article
+    title: Automated individualization of size-varying and touching neurons in macaque cerebral microscopic images
+    authors:
+      - You, Zhenzhen
+      - Balbastre, Yaël
+      - Bouvier, Clément
+      - Hérard, Anne-Sophie
+      - Gipchtein, Pauline
+      - Hantraye, Philippe
+      - Jan, Caroline
+      - Souedet, Nicolas
+      - Delzescaux, Thierry
+    venue: Front. Neuroanat.
+    journal: Frontiers in Neuroanatomy
+    volume: 13
+    pages: '98'
+    year: 2019
+    publisher: Frontiers Media SA
+    doi: 10.3389/fnana.2019.00098
+    url: https://www.frontiersin.org/articles/10.3389/fnana.2019.00098/full
+    links:
+      pdf: https://www.frontiersin.org/articles/10.3389/fnana.2019.00098/pdf
+    abstract: |
+      In biomedical research, cell analysis is important to assess physiological
+      and pathophysiological information. Virtual microscopy offers the unique
+      possibility to study the compositions of tissues at a cellular scale.
+      However, images acquired at such high spatial resolution are massive,
+      contain complex information, and are therefore difficult to analyze
+      automatically. In this article, we address the problem of individualization
+      of size-varying and touching neurons in optical microscopy two-dimensional
+      (2-D) images. Our approach is based on a series of processing steps that
+      incorporate increasingly more information. (1) After a step of segmentation
+      of neuron class using a Random Forest classifier, a novel min-max filter is
+      used to enhance neurons’ centroids and boundaries, enabling the use of
+      region growing process based on a contour-based model to drive it to neuron
+      boundary and achieve individualization of touching neurons. (2) Taking into
+      account size-varying neurons, an adaptive multiscale procedure aiming at
+      individualizing touching neurons is proposed. This protocol was evaluated in
+      17 major anatomical regions from three NeuN-stained macaque brain sections
+      presenting diverse and comprehensive neuron densities. Qualitative and
+      quantitative analyses demonstrate that the proposed method provides
+      satisfactory results in most regions (e.g., caudate, cortex, subiculum, and
+      putamen) and outperforms a baseline Watershed algorithm. Neuron counts
+      obtained with our method show high correlation with an adapted stereology
+      technique performed by two experts (respectively, 0.983 and 0.975 for the
+      two experts). Neuron diameters obtained with our method ranged between 2 and
+      28.6 μm, matching values reported in the literature. Further works will aim
+      to evaluate the impact of staining and interindividual variability on our
+      protocol.
+
+  - key: brudfors2019tool
+    type: article
+    title: A tool for super-resolving multimodal clinical MRI
+    authors:
+      - Brudfors, Mikael
+      - Balbastre, Yael
+      - Nachev, Parashkev
+      - Ashburner, John
+    venue: arXiv
+    journal: arXiv
+    year: 2019
+    doi: 10.48550/arXiv.1909.01140
+    arxiv: '1909.01140'
+    url: https://arxiv.org/html/1909.01140
+    links:
+      pdf: https://arxiv.org/pdf/1909.01140.pdf
+      code: https://github.com/brudfors/UniRes
+    abstract: |
+      We present a tool for resolution recovery in multimodal clinical magnetic
+      resonance imaging (MRI). Such images exhibit great variability, both
+      biological and instrumental. This variability makes automated processing
+      with neuroimaging analysis software very challenging. This leaves
+      intelligence extractable only from large-scale analyses of clinical data
+      untapped, and impedes the introduction of automated predictive systems in
+      clinical care. The tool presented in this paper enables such processing, via
+      inference in a generative model of thick-sliced, multi-contrast MR scans.
+      All model parameters are estimated from the observed data, without the need
+      for manual tuning. The model-driven nature of the approach means that no
+      type of training is needed for applicability to the diversity of MR
+      contrasts present in a clinical context. We show on simulated data that the
+      proposed approach outperforms conventional model-based techniques, and on a
+      large hospital dataset of multimodal MRIs that the tool can successfully
+      super-resolve very thick-sliced images. The implementation is available from
+      https://github.com/brudfors/spm_superres.
+
+  - key: ashburner2019algorithm
+    type: article
+    title: An algorithm for learning shape and appearance models without annotations
+    authors:
+      - Ashburner, John
+      - Brudfors, Mikael
+      - Bronik, Kevin
+      - Balbastre, Yael
+    venue: MedIA
+    journal: Medical Image Analysis
+    volume: 55
+    pages: 197-215
+    year: 2019
+    publisher: Elsevier
+    doi: 10.1016/j.media.2019.04.008
+    arxiv: '1807.10731'
+    url: https://www.sciencedirect.com/science/article/pii/S1361841518305462
+    links:
+      pdf: https://www.sciencedirect.com/science/article/pii/S1361841518305462/pdfft?md5=8e907152c9709f68fdd9b5feca5f1201&pid=1-s2.0-S1361841518305462-main.pdf
+      code: https://github.com/WTCN-computational-anatomy-group/Shape-Appearance-Model
+    selected: true
+    abstract: |
+      This paper presents a framework for automatically learning shape and
+      appearance models for medical (and certain other) images. It is based on the
+      idea that having a more accurate shape and appearance model leads to more
+      accurate image registration, which in turn leads to a more accurate shape
+      and appearance model. This leads naturally to an iterative scheme, which is
+      based on a probabilistic generative model that is fit using Gauss-Newton
+      updates within an EM-like framework. It was developed with the aim of
+      enabling distributed privacy-preserving analysis of brain image data, such
+      that shared information (shape and appearance basis functions) may be passed
+      across sites, whereas latent variables that encode individual images remain
+      secure within each site. These latent variables are proposed as features for
+      privacy-preserving data mining applications. The approach is demonstrated
+      qualitatively on the KDEF dataset of 2D face images, showing that it can
+      align images that traditionally require shape and appearance models trained
+      using manually annotated data (manually defined landmarks etc.). It is
+      applied to MNIST dataset of handwritten digits to show its potential for
+      machine learning applications, particularly when training data is limited.
+      The model is able to handle ``missing data'', which allows it to be cross-
+      validated according to how well it can predict left-out voxels. The
+      suitability of the derived features for classifying individuals into patient
+      groups was assessed by applying it to a dataset of over 1,900 segmented
+      T1-weighted MR images, which included images from the COBRE and ABIDE
+      datasets.
+
+  - key: brudfors2019empirical
+    type: inproceedings
+    title: Empirical bayesian mixture models for medical image translation
+    authors:
+      - Brudfors, Mikael
+      - Ashburner, John
+      - Nachev, Parashkev
+      - Balbastre, Yaël
+    venue: SASHIMI @ MICCAI
+    booktitle: Simulation and Synthesis in Medical Imaging (SASHIMI 2019)
+    pages: 1-12
+    year: 2019
+    publisher: Springer
+    doi: 10.1007/978-3-030-32778-1_1
+    arxiv: '1908.05926'
+    url: https://link.springer.com/chapter/10.1007/978-3-030-32778-1_1
+    links:
+      pdf: https://arxiv.org/pdf/1908.05926
+      code: https://github.com/WTCN-computational-anatomy-group/mb
+    abstract: |
+      Automatically generating one medical imaging modality from another is known
+      as medical image translation, and has numerous interesting applications.
+      This paper presents an interpretable generative modelling approach to
+      medical image translation. By allowing a common model for group-wise
+      normalisation and segmentation of brain scans to handle missing data, the
+      model allows for predicting entirely missing modalities from one, or a few,
+      MR contrasts. Furthermore, the model can be trained on a fairly small number
+      of subjects. The proposed model is validated on three clinically relevant
+      scenarios. Results appear promising and show that a principled,
+      probabilistic model of the relationship between multi-channel signal
+      intensities can be used to infer missing modalities -- both MR contrasts and
+      CT images.
+
+  - key: brudfors2019nonlinear
+    type: inproceedings
+    title: Nonlinear Markov random fields learned via backpropagation
+    authors:
+      - Brudfors, Mikael
+      - Balbastre, Yaël
+      - Ashburner, John
+    venue: IPMI
+    booktitle: Information Processing in Medical Imaging (IPMI 2019)
+    pages: 805-817
+    year: 2019
+    publisher: Springer
+    doi: 10.1007/978-3-030-20351-1_63
+    arxiv: '1902.10747'
+    url: https://link.springer.com/chapter/10.1007/978-3-030-20351-1_63
+    links:
+      pdf: https://arxiv.org/pdf/1902.10747.pdf
+    abstract: |
+      Although convolutional neural networks (CNNs) currently dominate
+      competitions on image segmentation, for neuroimaging analysis tasks, more
+      classical generative approaches based on mixture models are still used in
+      practice to parcellate brains. To bridge the gap between the two, in this
+      paper we propose a marriage between a probabilistic generative model, which
+      has been shown to be robust to variability among magnetic resonance (MR)
+      images acquired via different imaging protocols, and a CNN. The link is in
+      the prior distribution over the unknown tissue classes, which are
+      classically modelled using a Markov random field. In this work we model the
+      interactions among neighbouring pixels by a type of recurrent CNN, which can
+      encode more complex spatial interactions. We validate our proposed model on
+      publicly available MR data, from different centres, and show that it
+      generalises across imaging protocols. This result demonstrates a successful
+      and principled inclusion of a CNN in a generative model, which in turn could
+      be adapted by any probabilistic generative approach for image segmentation.
+
+  - key: vandenberghe2018voxel
+    type: article
+    title: Voxel-based statistical analysis of 3D immunostained tissue imaging
+    authors:
+      - Vandenberghe, Michel E
+      - Souedet, Nicolas
+      - Hérard, Anne-Sophie
+      - Ayral, Anne-Marie
+      - Letronne, Florent
+      - Balbastre, Yaël
+      - Sadouni, Elmahdi
+      - Hantraye, Philippe
+      - Dhenain, Marc
+      - Frouin, Frédérique
+      - Lambert, Jean-Charles
+      - Delzescaux, Thierry
+    venue: Front. Neurosci.
+    journal: Frontiers in Neuroscience
+    volume: 12
+    pages: '754'
+    year: 2018
+    publisher: Frontiers Media SA
+    doi: 10.3389/fnins.2018.00754
+    url: https://www.frontiersin.org/articles/10.3389/fnins.2018.00754/full
+    links:
+      pdf: https://www.frontiersin.org/articles/10.3389/fnins.2018.00754/pdf
+    abstract: |
+      Recently developed techniques to visualize immunostained tissues in 3D and
+      in large samples have expanded the scope of microscopic investigations at
+      the level of the whole brain. Here, we propose to adapt voxel-based
+      statistical analysis to 3D high-resolution images of the immunostained
+      rodent brain. The proposed approach was first validated with a simulation
+      dataset with known cluster locations. Then, it was applied to characterize
+      the effect of ADAM30, a gene involved in the metabolism of the amyloid
+      precursor protein, in a mouse model of Alzheimer's disease. This work
+      introduces voxel-based analysis of 3D immunostained microscopic brain images
+      and, therefore, opens the door to localized whole-brain exploratory
+      investigation of pathological markers and cellular alterations.
+
+  - key: balbastre2018validation
+    type: article
+    title: A validation dataset for Macaque brain MRI segmentation
+    authors:
+      - Balbastre, Yaël
+      - Rivière, Denis
+      - Souedet, Nicolas
+      - Fischer, Clara
+      - Hérard, Anne-Sophie
+      - Williams, Susannah
+      - Vandenberghe, Michel E.
+      - Flament, Julien
+      - Aron-Badin, Romina
+      - Hantraye, Philippe
+      - Mangin, Jean-François
+      - Delzescaux, Thierry
+    venue: Data Br.
+    journal: Data in Brief
+    volume: 16
+    pages: 37-42
+    year: 2018
+    publisher: Elsevier
+    doi: 10.1016/j.dib.2017.11.008
+    url: https://www.sciencedirect.com/science/article/pii/S2352340917306042
+    links:
+      pdf: https://www.sciencedirect.com/science/article/pii/S2352340917306042/pdfft?md5=b1a5535925717903667e9526d585cef9&pid=1-s2.0-S2352340917306042-main.pdf
+      data: https://www.nitrc.org/projects/mircen_macset
+    abstract: |
+      Validation data for segmentation algorithms dedicated to preclinical images
+      is fiercely lacking, especially when compared to the large number of
+      databases of Human brain images and segmentations available to the academic
+      community. Not only is such data essential for validating methods, it is
+      also needed for objectively comparing concurrent algorithms and detect
+      promising paths, as segmentation challenges have shown for clinical images.
+      The dataset we present here is a first step in this direction. It comprises
+      10 T2-weighted MRIs of healthy adult macaque brains, acquired on a 7 T
+      magnet, along with corresponding manual segmentations into 17 brain anatomic
+      labelled regions spread over 5 hierarchical levels based on a previously
+      published macaque atlas (Calabrese et al., 2015) [1]. By giving access to
+      this unique dataset, we hope to provide a reference needed by the non-human
+      primate imaging community. This dataset was used in an article presenting a
+      new primate brain morphology analysis pipeline, Primatologist (Balbastre et
+      al., 2017) [2]. Data is available through a NITRC repository
+      (https://www.nitrc.org/projects/mircen_macset).
+
+  - key: brudfors2018mri
+    type: inproceedings
+    title: MRI super-resolution using multi-channel total variation
+    authors:
+      - Brudfors, Mikael
+      - Balbastre, Yaël
+      - Nachev, Parashkev
+      - Ashburner, John
+    venue: MIUA
+    booktitle: Medical Image Understanding and Analysis (MIUA 2018)
+    pages: 217-228
+    year: 2018
+    publisher: Springer
+    doi: 10.1007/978-3-319-95921-4_21
+    arxiv: '1810.03422'
+    url: https://link.springer.com/chapter/10.1007/978-3-319-95921-4_21
+    links:
+      pdf: https://arxiv.org/pdf/1810.03422.pdf
+      code: https://github.com/brudfors/spm_superres
+    highlights:
+      - text: 🌟 Best paper award
+        url: https://www.miua2018.soton.ac.uk
+      - text: Oral presentation
+    abstract: |
+      This paper presents a generative model for super-resolution in routine
+      clinical magnetic resonance images (MRI), of arbitrary orientation and
+      contrast. The model recasts the recovery of high resolution images as an
+      inverse problem, in which a forward model simulates the slice-select profile
+      of the MR scanner. The paper introduces a prior based on multi-channel total
+      variation for MRI super-resolution. Bias-variance trade-off is handled by
+      estimating hyper-parameters from the low resolution input scans. The model
+      was validated on a large database of brain images. The validation showed
+      that the model can improve brain segmentation, that it can recover
+      anatomical information between images of different MR contrasts, and that it
+      generalises well to the large variability present in MR images of different
+      subjects.
+
+  - key: balbastre2018diffeomorphic
+    type: inproceedings
+    title: Diffeomorphic brain shape modelling using Gauss-Newton optimisation
+    authors:
+      - Balbastre, Yaël
+      - Brudfors, Mikael
+      - Bronik, Kevin
+      - Ashburner, John
+    venue: MICCAI
+    booktitle: Medical Image Computing and Computer Assisted Intervention (MICCAI 2018)
+    pages: 862-870
+    year: 2018
+    publisher: Springer
+    doi: 10.1007/978-3-030-00928-1_97
+    arxiv: '1806.07109'
+    url: https://link.springer.com/chapter/10.1007/978-3-030-00928-1_97
+    links:
+      pdf: https://arxiv.org/pdf/1806.07109.pdf
+      code: https://github.com/WTCN-computational-anatomy-group/shape-toolbox
+    abstract: |
+      Shape modelling describes methods aimed at capturing the natural variability
+      of shapes and commonly relies on probabilistic interpretations of
+      dimensionality reduction techniques such as principal component analysis.
+      Due to their computational complexity when dealing with dense deformation
+      models such as diffeomorphisms, previous attempts have focused on explicitly
+      reducing their dimension, diminishing de facto their flexibility and ability
+      to model complex shapes such as brains. In this paper, we present a
+      generative model of shape that allows the covariance structure of
+      deformations to be captured without squashing their domain, resulting in
+      better normalisation. An efficient inference scheme based on Gauss-Newton
+      optimisation is used, which enables processing of 3D neuroimaging data. We
+      trained this algorithm on segmented brains from the OASIS database,
+      generating physiologically meaningful deformation trajectories. To prove the
+      model's robustness, we applied it to unseen data, which resulted in
+      equivalent fitting scores.
+
+  - key: balbastre2017primatologist
+    type: article
+    title: 'Primatologist: a modular segmentation pipeline for macaque brain morphometry'
+    authors:
+      - Balbastre, Yaël
+      - Rivière, Denis
+      - Souedet, Nicolas
+      - Fischer, Clara
+      - Hérard, Anne-Sophie
+      - Williams, Susannah
+      - Vandenberghe, Michel E.
+      - Flament, Julien
+      - Aron-Badin, Romina
+      - Hantraye, Philippe
+      - Mangin, Jean-François
+      - Delzescaux, Thierry
+    venue: NeuroImage
+    journal: NeuroImage
+    volume: 162
+    pages: 306-321
+    year: 2017
+    publisher: Elsevier
+    doi: 10.1016/j.neuroimage.2017.09.007
+    url: https://www.sciencedirect.com/science/article/pii/S1053811917307450
+    links:
+      pdf: https://discovery.ucl.ac.uk/id/eprint/10034944/1/Balbsatre_Accepted__Segmentation_MRI_Macaque_2017.pdf
+      code: https://brainvisa.info/web/tools.html#primate
+    abstract: |
+      Because they bridge the genetic gap between rodents and humans, non-human
+      primates (NHPs) play a major role in therapy development and evaluation for
+      neurological disorders. However, translational research success from NHPs to
+      patients requires an accurate phenotyping of the models. In patients,
+      magnetic resonance imaging (MRI) combined with automated segmentation
+      methods has offered the unique opportunity to assess in vivo brain
+      morphological changes. Meanwhile, specific challenges caused by brain size
+      and high field contrasts make existing algorithms hard to use routinely in
+      NHPs. To tackle this issue, we propose a complete pipeline, Primatologist,
+      for multi-region segmentation. Tissue segmentation is based on a modular
+      statistical model that includes random field regularization, bias correction
+      and denoising and is optimized by expectation-maximization. To deal with the
+      broad variety of structures with different relaxing times at 7 T, images are
+      segmented into 17 anatomical classes, including subcortical regions. Pre-
+      processing steps insure a good initialization of the parameters and thus the
+      robustness of the pipeline. It is validated on 10 T2-weighted MRIs of
+      healthy macaque brains. Classification scores are compared with those of a
+      non-linear atlas registration, and the impact of each module on
+      classification scores is thoroughly evaluated.
+
+  - key: balbastre2016developpement
+    type: phdthesis
+    title: Développement et validation d’outils pour l’analyse morphologique du cerveau de Macaque
+    authors:
+      - Balbastre, Yaël
+    venue: Thesis
+    school: Université Paris-Saclay
+    year: 2016
+    url: https://inria.hal.science/tel-01636797/
+    links:
+      pdf: https://theses.hal.science/tel-01636797v1/file/75568_BALBASTRE_2016_diffusion.pdf
+
+  - key: you2016automated
+    type: inproceedings
+    title: Automated cell individualization and counting in cerebral microscopic images
+    authors:
+      - You, Zhenzhen
+      - Vandenberghe, Michel E
+      - Balbastre, Yael
+      - Souedet, Nicolas
+      - Hantraye, Philippe
+      - Jan, Caroline
+      - Herard, Anne-Sophie
+      - Delzescaux, Thierry
+    venue: IEEE ICIP
+    booktitle: 2016 IEEE International Conference on Image Processing (ICIP)
+    pages: 3389-3393
+    year: 2016
+    publisher: IEEE
+    doi: 10.1109/ICIP.2016.7532988
+    url: https://ieeexplore.ieee.org/abstract/document/7532988/
+    links:
+      pdf: https://hal.science/hal-01539966/document
+    abstract: |
+      In biomedical research, cell counting is important to assess physiological
+      and pathophysiological information. However, the automated analysis of
+      microscopic images of tissues remains extremely challenging. We propose an
+      automated processing protocol for proper segmentation of individual cells in
+      microscopic images. A Gaussian filter is applied to improve signal to noise
+      ratio (SNR) then an original minmax method is proposed to produce an image
+      in which information describing both cell centers (minima) and boundaries
+      are enhanced. Finally, a contour-based model initialized from minima in the
+      min-max cartography is carried out to achieve cell individualization. This
+      method is evaluated on a NeuN-stained macaque brain section in sub-regions
+      presenting various levels of fraction of neuron surface occupation.
+      Comparison with several methods of reference demonstrates that the
+      performances of our method are superior. A first application to the
+      segmentation of neurons in the hippocampus illustrates the ability of our
+      approach to deal with massive and complex data.
+
+  - key: balbastre2016quantitative
+    type: inproceedings
+    title: A quantitative approach to characterize MR contrasts with histology
+    authors:
+      - Balbastre, Yaël
+      - Vandenberghe, Michel E
+      - Hérard, Anne-Sophie
+      - Gipchtein, Pauline
+      - Jan, Caroline
+      - Perrier, Anselme L
+      - Hantraye, Philippe
+      - Aron-Badin, Romina
+      - Mangin, Jean-François
+      - Delzescaux, Thierry
+    venue: BrainLes @ MICCAI
+    booktitle: 'Brainlesion: Glioma, Multiple Sclerosis, Stroke and Traumatic Brain Injuries (BrainLes 2015)'
+    pages: 104-115
+    year: 2016
+    publisher: Springer
+    doi: 10.1007/978-3-319-30858-6_10
+    url: https://link.springer.com/chapter/10.1007/978-3-319-30858-6_10
+    highlights:
+      - text: Oral presentation
+    abstract: |
+      Immunohistochemistry is widely used as a gold standard to inspect tissues,
+      characterize their structure and detect pathological alterations. As such,
+      the joint analysis of histological images and other imaging modalities (MRI,
+      PET) is of major interest to interpret these physical signals and establish
+      their correspondence with the biological constitution of the tissues.
+      However, it is challenging to provide a meaningful characterization of the
+      signal specificity. In this paper, we propose an integrated method to
+      quantitatively evaluate the discriminative power of imaging modalities. This
+      method was validated using a macaque brain dataset containing: 3
+      immunohistochemically stained and 1 histochemically stained series, 1
+      photographic volume and 1 in vivo T2 weighted MRI. First, biological regions
+      of interest (ROIs) were automatically delineated from histological sections
+      stained for markers of interest and mapped on the target non-specific
+      modalities through co-registration. These non-overlapping ROIs were
+      considered ground truth for later classification. Voxels were evenly split
+      in training and testing sets for a logistic regression model. The
+      statistical significance of resulting accuracy scores was evaluated through
+      null distribution simulations. Such an approach could be of major interest
+      to assess relevant biological characteristics from various imaging
+      modalities.
+
+  - key: vandenberghe2015robust
+    type: inproceedings
+    title: Robust supervised segmentation of neuropathology whole-slide microscopy images
+    authors:
+      - Vandenberghe, Michel E
+      - Balbastre, Yaël
+      - Souedet, Nicolas
+      - Hérard, Anne-Sophie
+      - Dhenain, Marc
+      - Frouin, Frédérique
+      - Delzescaux, Thierry
+    venue: IEEE EMBC
+    booktitle: 2015 37th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)
+    pages: 3851-3854
+    year: 2015
+    publisher: IEEE
+    doi: 10.1109/EMBC.2015.7319234
+    url: https://ieeexplore.ieee.org/abstract/document/7319234/
+    links:
+      pdf: https://hal.science/hal-02155732/file/vandenberghe2015ieeeembc.pdf
+    abstract: |
+      Alzheimer's disease is characterized by brain pathological aggregates such
+      as Aβ plaques and neurofibrillary tangles which trigger neuroinflammation
+      and participate to neuronal loss. Quantification of these pathological
+      markers on histological sections is widely performed to study the disease
+      and to evaluate new therapies. However, segmentation of neuropathology
+      images presents difficulties inherent to histology (presence of debris,
+      tissue folding, non-specific staining) as well as specific challenges
+      (sparse staining, irregular shape of the lesions). Here, we present a
+      supervised classification approach for the robust pixel-level classification
+      of large neuropathology whole slide images. We propose a weighted form of
+      Random Forest in order to fit nonlinear decision boundaries that take into
+      account class imbalance. Both color and texture descriptors were used as
+      predictors and model selection was performed via a leave-one-image-out
+      cross-validation scheme. Our method showed superior results compared to the
+      current state of the art method when applied to the segmentation of Aβ
+      plaques and neurofibrillary tangles in a human brain sample. Furthermore,
+      using parallel computing, our approach easily scales-up to large gigabyte-
+      sized images. To show this, we segmented a whole brain histology dataset of
+      a mouse model of Alzheimer's disease. This demonstrates our method relevance
+      as a routine tool for whole slide microscopy images analysis in clinical and
+      preclinical research settings.

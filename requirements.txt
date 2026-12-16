@@ -1,0 +1,5 @@
+# Website build
+zensical>=0.1.6,<0.2
+pyyaml>=6
+# Only needed to import BibTeX entries (python -m sitegen import ...)
+pylatexenc>=2.10

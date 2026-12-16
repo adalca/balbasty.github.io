@@ -1,0 +1,108 @@
+[project]
+site_name = "Yaël Balbastre"
+site_url = "https://balbasty.github.io/"
+site_author = "Yaël Balbastre"
+site_description = "Yaël Balbastre — medical image computing, neuroimaging, generative models."
+docs_dir = "docs"
+site_dir = "site"
+repo_url = "https://github.com/balbasty"
+repo_name = "balbasty"
+copyright = "© Yaël Balbastre"
+# rebuild when the data or the page generators change (`zensical serve`)
+watch = ["data", "sitegen", "main.py"]
+
+nav = [
+  { "About" = "index.md" },
+  { "News" = "news.md" },
+  { "Publications" = "publications.md" },
+  { "CV" = "cv.md" },
+  { "Open source" = "opensource.md" },
+]
+
+extra_css = ["stylesheets/extra.css"]
+extra_javascript = ["javascripts/extra.js"]
+
+[project.theme]
+language = "en"
+logo = "assets/images/yael_picture.png"
+favicon = "assets/images/yael_picture.png"
+features = [
+  "content.code.copy",
+  "content.tooltips",
+  "navigation.instant",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+# Same spirit as the previous site: white / dark red in light mode,
+# near-black / cyan in dark mode (colors set in docs/stylesheets/extra.css).
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to light mode"
+
+[[project.extra.social]]
+icon = "lucide/mail"
+link = "mailto:y.balbastre@ucl.ac.uk"
+name = "Email"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/balbasty"
+name = "GitHub"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/google-scholar"
+link = "https://scholar.google.com/citations?user=VvO_GoYAAAAJ"
+name = "Google Scholar"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/orcid"
+link = "https://orcid.org/0000-0001-8758-9978"
+name = "ORCID"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/yael-balbastre"
+name = "LinkedIn"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+
+# Pages with `render_macros: true` can call the macros defined in main.py
+[project.markdown_extensions."zensical.extensions.macros"]
+module_name = "main"
+render_by_default = false
+on_error_fail = true
