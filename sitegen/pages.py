@@ -198,27 +198,46 @@ class GitHubCache:
 
 
 def _section_repos(section: dict[str, Any], gh: GitHubCache) -> list[dict[str, Any]]:
-    """Repositories of a section: listed explicitly (``repos``) and/or all the
-    public repositories of an account (``account``), minus ``exclude``."""
-    repos = []
+    """Repositories of a section.
+
+    * ``repos`` only: the listed repositories (``owner/name``), in order.
+    * ``account`` only: every public repository of the account, most starred
+      first (minus forks, archived, ``.github``..., ``exclude``, ``min_stars``).
+    * ``account`` + ``repos``: only the listed repositories of the account, in
+      order; names may be short (``name``) or full (``owner/name``).
+    """
+    account = section.get("account")
+    listing = {}
+    if account:
+        listing = {m["full_name"].lower(): m for m in gh.account(account) or []}
+
+    entries = []
     for r in section.get("repos", []):
         r = {"name": r} if isinstance(r, str) else dict(r)
-        repos.append({**gh.repo(r["name"]), **r})
-    if section.get("account"):
-        listed = {r["name"] for r in repos}
-        exclude = set(section.get("exclude", []))
-        min_stars = section.get("min_stars", 0)
-        auto = []
-        for m in gh.account(section["account"]) or []:
-            short = m["full_name"].split("/", 1)[1]
-            if (m.get("fork") or m.get("archived") or short.startswith(".")
-                    or short in exclude or m["full_name"] in exclude
-                    or m["full_name"] in listed
-                    or (m.get("stargazers_count") or 0) < min_stars):
-                continue
-            auto.append({**m, "name": m["full_name"]})
-        auto.sort(key=lambda m: (-(m.get("stargazers_count") or 0), m["name"].lower()))
-        repos += auto
+        if account and "/" not in r["name"]:
+            r["name"] = f"{account}/{r['name']}"
+        entries.append(r)
+
+    if entries:
+        repos = []
+        for r in entries:
+            meta = listing.get(r["name"].lower()) or gh.repo(r["name"])
+            repos.append({**meta, **r})
+        return repos
+
+    if not account:
+        return []
+    exclude = {e.lower() for e in section.get("exclude", [])}
+    min_stars = section.get("min_stars", 0)
+    repos = []
+    for m in listing.values():
+        short = m["full_name"].split("/", 1)[1]
+        if (m.get("fork") or m.get("archived") or short.startswith(".")
+                or short.lower() in exclude or m["full_name"].lower() in exclude
+                or (m.get("stargazers_count") or 0) < min_stars):
+            continue
+        repos.append({**m, "name": m["full_name"]})
+    repos.sort(key=lambda m: (-(m.get("stargazers_count") or 0), m["name"].lower()))
     return repos
 
 
