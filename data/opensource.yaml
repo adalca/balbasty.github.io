@@ -36,7 +36,7 @@
     - balbasty/optimal_affine
     - balbasty/multi-bias
     - balbasty/super-resolution
-    - balbasty/gPCA
+    - balbasty/BRCA
 
 - title: NeuroScales
   description: Formats, viewers and tools for large, multi-scale neuroimaging data.
